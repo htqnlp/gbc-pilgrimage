@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1a1b29">
-<meta name="description" content="《哭泣少女乐队》8 日巡礼手帖。东京、川崎、横滨三城地图，96 个停靠时段与 611 帧动画实景对比。"><meta name="referrer" content="no-referrer"><meta property="og:type" content="website"><meta property="og:title" content="哭泣少女乐队 · 三城巡礼"><meta property="og:description" content="从东京车窗到川崎灯墙，跟着 611 个镜头走近动画里的街道。"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23db315a%27/%3E%3Cpath fill=%27none%27 stroke=%27white%27 stroke-width=%272.5%27 d=%27M3 17h5l3-7 5 13 5-15 3 9h5%27/%3E%3C/svg%3E"><title>哭泣少女乐队｜东京・川崎・横滨｜8 日巡礼摄影路线</title>
+<meta name="description" content="《哭泣少女乐队》8 日全线与 3 日精华，东京站、涩谷、川崎逐段交通。东京、川崎、横滨三城地图，96 个停靠时段与 611 帧动画实景对比。"><meta name="referrer" content="no-referrer"><meta property="og:type" content="website"><meta property="og:title" content="哭泣少女乐队 · 三城巡礼"><meta property="og:description" content="从东京车窗到川崎灯墙，跟着 611 个镜头走近动画里的街道。"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23db315a%27/%3E%3Cpath fill=%27none%27 stroke=%27white%27 stroke-width=%272.5%27 d=%27M3 17h5l3-7 5 13 5-15 3 9h5%27/%3E%3C/svg%3E"><title>哭泣少女乐队｜东京・川崎・横滨｜8 日全线与 3 日精华</title>
 <style>/* required styles */
 
 .leaflet-pane,
@@ -983,6 +983,126 @@ body:not(.firstDay) #kGo{display:none}
 .side.large .mapbar,.side.large .mapinfo{padding:5px 10px}
 }
 
+
+
+#routes,.versions,.boardToolbar,.boardDay,.boardButtons,.rideRow,.legTitle,.legTop,.legSub,.toStop,.railPause,.moveBar{display:flex;align-items:center}
+#routes{margin:24px 2px 0;justify-content:space-between;gap:16px;scroll-margin-top:10px}
+#routes h2{font-size:24px;letter-spacing:-.04em;line-height:1.3}
+.chooseHeading{display:flex;align-items:baseline;gap:16px}
+#versionHint,.boardCaption,#routeHint,.railIntro{font-size:13px;color:#656775}
+.versions{background:#e7e7eb;padding:4px;border-radius:13px;gap:2px;flex-shrink:0}
+.versions button{border-radius:10px;padding:10px 25px;font-size:15px;font-weight:700;line-height:1.3;color:#5b5b6b;white-space:nowrap}
+.versions button[aria-pressed=true]{color:white;background:#1d1d2c;box-shadow:0 2px 6px #191c322b}
+.versions button[aria-pressed=false]:hover{background:#ffffffbd}
+.shortPlan #tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shortPlan .tab{grid-template-columns:auto auto;justify-content:center;gap:15px;align-items:center;padding:11px 10px}
+.shortPlan .tab small{display:block}
+.shortPlan .tab .dayNum{font-size:24px}
+.railBoard{background:#fff;border:1px solid var(--line);border-radius:17px;display:grid;grid-template-columns:54fr 46fr;overflow:hidden;isolation:isolate}
+#boardDrawing{padding:16px 18px 10px;min-width:0;background:#f9fafb;display:flex;flex-direction:column;border-right:1px solid var(--line)}
+#boardTravel{padding:18px 24px;display:flex;flex-direction:column;min-width:0;scroll-margin-top:12px}
+.boardDay,.boardToolbar,.legTop,.legSub,.toStop,.railPause{justify-content:space-between;gap:8px}
+.boardToolbar{font-size:15px}
+.boardToolbar button{font-size:13px;color:#3d4359;background:#fff;box-shadow:0 1px 4px #1c1b2612;border:1px solid #dfe0e4;border-radius:9px;padding:6px 12px;font-weight:600}
+.boardToolbar button:hover{color:var(--day)}
+#netMap{display:grid;flex:1;place-items:center;margin:auto 0;min-height:0}
+.railSVG{width:100%;height:auto;max-height:380px;display:block;overflow:visible}
+.railSVG text{font-size:18px;font-weight:700;fill:#202237;text-anchor:middle;stroke:#f9fafb;stroke-width:5px;paint-order:stroke;stroke-linejoin:round}
+.railSVG .netID{font:800 17px/1 Arial;fill:#fff;stroke:none}
+.railSVG .netTag{font-size:14px;font-weight:600;fill:#6c7888;stroke:none}
+.netLine{cursor:pointer;outline:0}
+.netLine:is(:hover,:focus-visible) text:not(.netID){fill:var(--red)}
+.netLine:is(:hover,:focus-visible) rect:first-of-type{stroke:#232535;stroke-width:3px}
+.boardCaption{text-align:center;font-size:12px;line-height:1.4;margin:5px 0}
+.boardDay h3{font-size:18px;font-weight:800;color:var(--day)}
+.boardDay time,.legTop time,.rideRow time{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.boardDay time{color:var(--muted);font-weight:500}
+#routeMain{margin:8px 0;position:relative;flex:1;display:grid;grid-auto-rows:1fr}
+.rideRow{width:100%;gap:13px;position:relative;text-align:left;justify-content:flex-start;min-height:48px;padding:6px 0}
+.rideRow:before{content:'';position:absolute;top:0;bottom:0;background:var(--day);opacity:.38;width:2px;left:6px}
+.rideRow:first-child:before{top:50%}.rideRow:last-child:before{bottom:50%}
+.littleStop{background:white;display:block;flex:none;width:12px;height:12px;border:3px solid var(--day);border-radius:50%;margin-left:1px;z-index:1}
+.rideText{flex:1;display:flex;flex-direction:column;gap:2px}
+.rideText strong{font-size:14px;line-height:1.3;letter-spacing:-.015em}
+.rideText strong i{font:500 15px Arial;color:#717887}
+.rideText small{font-size:12px;color:#65697b;line-height:1.35}
+.rideRow time{color:var(--day)}
+.rideRow>i{color:#969bab;font-size:12px}
+.rideRow:hover .littleStop{background:var(--day);outline:4px solid var(--tint)}
+.rideRow:hover strong{color:var(--day)}
+#routeHint{font-size:12px;line-height:1.55}
+.boardButtons{margin-top:13px;gap:9px}
+.boardButtons button{flex:1;padding:10px 0;background:var(--tint);color:var(--day);border-radius:9px;font-size:14px;font-weight:700}
+.boardButtons #boardShot{background:var(--ink);color:#fff}
+.boardButtons button:hover{background:var(--day);color:white}
+.moveBar{flex-wrap:wrap;gap:6px 16px;margin-top:9px}
+.moveBar button,.legTitle,.toStop a,.toStop button,.railPause button,.legDetail>button,.railSources a{font-size:13px;color:var(--day);font-weight:650}
+.moveBar #kGo{margin:0}
+.legTitle{margin:0 18px 5px;max-width:calc(100% - 36px);text-align:left;justify-content:flex-start;gap:7px}
+.legTitle i{font-size:12px}.legTitle span{flex:1}
+.card .travel{padding-left:40px}
+.card .travel>i{display:none}
+.interlude,.railPause{border-radius:13px;padding:14px 17px;font-size:13px;background:var(--tint);color:#484957;line-height:1.65;margin-bottom:18px}
+.interlude b{display:block;color:var(--day);margin-bottom:4px}
+.railDetails{padding:0 20px 15px}
+.railIntro{padding:16px 0 9px}
+.railSources{display:flex;gap:6px 10px;flex-wrap:wrap;margin-top:9px}
+.railSources a{font-size:12px;padding:4px 8px;background:var(--tint);border-radius:7px}
+.legDetail{padding:16px 12px;border-top:1px solid var(--line)}
+.rideFocus{background:var(--tint);border-radius:10px;border-color:transparent}
+.legTop strong{font-size:16px}
+.legTop time,.legSub{color:var(--day);font-weight:700}
+.legSub{font-size:13px;margin:5px 0;align-items:baseline}
+.legSub em{font-style:normal;font-size:12px;font-weight:500;color:#636679;white-space:nowrap}
+.legDetail p{font-size:14px;color:#4a4c5b;line-height:1.7}
+.toStop,.legDetail>button{margin-top:9px}
+.railPause{margin:0 0 7px}
+#contents:has(.railDetails){padding:0}
+.railDetails .interlude{margin:2px 0 12px}
+@media(max-width:1030px){
+#boardTravel{padding:14px 16px}.chooseHeading{flex-direction:column;gap:3px}
+#boardDrawing{padding:12px}.boardDay h3{font-size:16px}
+.rideRow{gap:9px}.boardDay time{font-size:12px}
+}
+@media(max-width:820px){
+#routes{margin:17px 1px 9px;display:grid;grid-template-columns:auto auto;gap:6px 8px}
+.chooseHeading{display:contents}#routes h2{font-size:21px;align-self:center}
+#versionHint{grid-area:2/1/3/3;font-size:12px}
+.versions{justify-self:end}.versions button{padding:9px 16px;font-size:14px}
+.railBoard{grid-template-columns:1fr}
+#boardDrawing{border:0;border-bottom:1px solid var(--line);padding:12px 10px 8px}
+.railSVG{max-height:330px}#netMap{max-width:560px;width:100%;margin:auto}
+#boardTravel{scroll-margin-top:4px;padding:12px 16px 15px}
+.shortPlan .tab{gap:8px;padding:9px 3px;min-height:48px}
+.shortPlan .tab .dayNum{font-size:17px}
+.shortPlan .tab small{display:none}
+.shortPlan .tab strong{font-size:14px}
+.boardDay h3{font-size:17px}
+.rideRow{gap:10px;padding:5px 0;min-height:49px}
+#routeMain{grid-auto-rows:auto}.boardCaption{font-size:11px}
+.boardToolbar{font-size:14px}.boardToolbar button{padding:6px 10px;font-size:12px}
+}
+@media(max-width:550px){
+.legTitle{margin:0 13px 4px;max-width:calc(100% - 26px);font-size:12px}
+.card .travel{padding-left:33px}
+.railDetails{padding:0 12px 12px}
+.legDetail{padding:12px 6px}.legDetail p{font-size:13px}
+.legTop strong{font-size:14px}
+.rideText strong{font-size:13px}.rideRow time{font-size:12px}
+.versions button{padding:9px 13px;font-size:13px}
+#boardTravel{padding:13px}.shortPlan .tab{gap:6px}
+#netMap{margin:6px auto 1px}.boardCaption{margin:2px auto}
+.railSVG text{font-size:19px}.railSVG .netID{font-size:18px}
+.railSVG .netTag{font-size:15px}
+.moveBar{gap:8px 13px}.moveBar button{font-size:12px}
+}
+@media(max-width:370px){
+#routes h2{font-size:18px}.versions button{padding:9px 10px}
+.shortPlan .tab strong{font-size:12px}.shortPlan .tab .dayNum{font-size:14px}
+.rideRow{gap:7px}.boardCaption{font-size:10px}.boardDay h3{font-size:15px}
+}
+@media print{.versions,.boardButtons,.moveBar,.boardToolbar button{display:none}}
+
 .photoFail{background:linear-gradient(115deg,#452936,#662839);cursor:pointer}.photo:has(.photoFail):after{content:"图片加载失败，点此重试";color:white;position:absolute;inset:40% 0 auto 0;pointer-events:none;font-size:12px}.photo img[data-picture]{background:#272b3a}.thumbs img[data-picture],.result img[data-picture]{background:#e7e7ed}#copySpot{color:var(--red);font-weight:700;min-height:30px;font-size:13px}.viewSource{gap:6px 12px;flex-wrap:wrap}</style></head>
 <body>
 <header class="mast wrap" id="top">
@@ -992,11 +1112,19 @@ body:not(.firstDay) #kGo{display:none}
 <main class="wrap">
 <section id="hero" class="hero">
 <img id="heroImage" alt="第 3 集，仁菜在涩谷樱花坂找路"><div class="wash"></div>
-<div class="coverText"><div class="eyebrow"><span class="bars"></span> GIRLS BAND CRY <span>/</span> 东京 · 川崎 · 横滨</div>
-<h1>哭泣少女乐队<br><em>三城巡礼</em></h1>
-<div class="stats"><span><b>8</b> 天行程</span><span><b>96</b> 站巡礼</span><span><b>611</b> 帧对照</span></div></div>
+<div class="coverText"><div class="eyebrow"><span class="bars"></span> GIRLS BAND CRY <span>/</span> <span id="heroArea">东京 · 川崎 · 横滨</span></div>
+<h1>哭泣少女乐队<br><em id="heroEdition">三城巡礼</em></h1>
+<div class="stats" id="stats"><span><b>8</b> 天行程</span><span><b>96</b> 站巡礼</span><span><b>611</b> 帧对照</span></div></div>
 <div class="heroLink"><button id="heroToggle"><i data-i="switch"></i><span>切换实景</span></button><button id="heroJump">第 3 集 &nbsp;·&nbsp; 涩谷 樱花坂 <i data-i="arrow"></i></button></div>
 </section>
+<section id="routes" aria-label="选择行程版本">
+ <div class="chooseHeading"><h2>总路线图</h2><p id="versionHint"></p></div>
+ <div class="versions" role="group" aria-label="切换行程天数">
+  <button id="eightButton" aria-pressed="true">8 天全线</button>
+  <button id="threeButton" aria-pressed="false">3 天精华</button>
+ </div>
+</section>
+
 <details id="transfer" class="transfer">
 <summary aria-label="关西机场到东京站，展开乘车和换乘指南">
 <span class="rTop"><span class="rTitle"><i data-i="plane"></i>上海到东京 <small>只换一次火车</small></span><span class="rClick"><span class="kClosed">乘车步骤</span><span class="kOpen">收起指南</span><i data-i="down"></i></span></span>
@@ -1073,10 +1201,24 @@ body:not(.firstDay) #kGo{display:none}
 <small>我想换乘开往东京的新干线，换乘闸口在哪里？</small>
 </div></template>
 
-<details class="transfer" id="outline"><summary><span class="lineTitle"><i data-i="list"></i>八日总览</span><span class="lineRoute">住川崎站附近 <b>·</b> 前 4 天游东京 <b>·</b> 后 4 天走川崎和横滨</span><span class="more">每日看点<i data-i="down"></i></span></summary>
-<div id="routeGrid"></div><p class="railNote">时间为日本当地时间，显示的是当天第一站至最后一站。第 1 天晚上也在川崎。出发前点「行前指南」看休馆、巴士和拍摄限制。点下面日期或总览中的一天即可切换。</p></details>
 <nav id="tabs" aria-label="每日行程"></nav>
-<section class="day-head"><div><div id="mini"></div><h2 id="headline"></h2><p id="description"></p><button id="kGo"><i data-i="plane"></i>关西机场到东京 · 看乘车步骤 <i data-i="arrow"></i></button></div><div id="setting"></div></section>
+<section class="railBoard" aria-label="路线和交通">
+ <div id="boardDrawing">
+  <div class="boardToolbar"><b>巡礼路线示意</b><button id="boardMap"><i data-i="map"></i>全程地图<i data-i="expand"></i></button></div>
+  <div id="netMap"></div>
+  <div class="boardCaption">点击 D 编号切换日期 · 色线表示行程分区，不按比例绘制</div>
+ </div>
+ <div id="boardTravel">
+  <div class="boardDay"><h3 id="routeHeading"></h3><time id="routeHours"></time></div>
+  <div id="routeMain"></div>
+  <p id="routeHint"></p>
+  <div class="boardButtons"><button id="boardCount"></button><button id="boardShot"></button></div>
+ </div>
+</section>
+<details class="transfer" id="outline"><summary><span class="lineTitle"><i data-i="time"></i><span id="listDays">八日时间表</span></span><span class="lineRoute">每天几点开始拍，几点收工</span><span class="more">全部日期<i data-i="down"></i></span></summary>
+<div id="routeGrid"></div><p class="railNote" id="railRemark"></p></details>
+
+<section class="day-head"><div><div id="mini"></div><h2 id="headline"></h2><p id="description"></p><div class="moveBar"><button id="returnBoard"><i data-i="map"></i>总路线图</button><button id="dayRide"><i data-i="list"></i>逐站交通</button><button id="kGo"><i data-i="plane"></i>关西机场到东京 · 看乘车步骤 <i data-i="arrow"></i></button></div></div><div id="setting"></div></section>
 <div id="notice"></div>
 <div class="layout">
 <aside class="side" id="mapside"><div class="mapbox">
@@ -1098,7 +1240,7 @@ body:not(.firstDay) #kGo{display:none}
 <div id="cards"></div><div class="endline"><b>收工</b><p id="finish"></p><button class="primary" id="nextDay"></button></div></section>
 </div>
 </main>
-<footer class="wrap"><div><strong>GIRLS BAND CRY</strong>　三城巡礼手帖　·　非官方 · 非商业旅行参考</div><div><a href="https://www.anitabi.cn/map?bangumiId=431767">Anitabi 原地图 ↗</a><button id="credits">资料与署名</button><a href="#top">回到顶部 ↑</a></div></footer>
+<footer class="wrap"><div><strong>GIRLS BAND CRY</strong>　<span id="footName">三城巡礼手帖</span>　·　非官方 · 非商业旅行参考</div><div><a href="https://www.anitabi.cn/map?bangumiId=431767">Anitabi 原地图 ↗</a><button id="credits">资料与署名</button><a href="#top">回到顶部 ↑</a></div></footer>
 <div class="mobileTools"><button id="mobileMap"><i data-i="map"></i>地图</button><button id="mobList"><i data-i="list"></i>选站</button></div>
 <dialog id="panel"><div class="dhead"><strong id="panelTitle"></strong><button class="square" aria-label="关闭" data-close><i data-i="close"></i></button></div><div id="contents"></div></dialog>
 <dialog id="viewer"><div class="dhead"><strong id="viewTitle"></strong><button class="square" aria-label="关闭" data-close><i data-i="close"></i></button></div><div id="vbody"></div></dialog>
@@ -1112,7 +1254,7 @@ body:not(.firstDay) #kGo{display:none}
 <h3>按出发日调整</h3><p>没有固定航班和日期，首日用 16:00 到东京作示例。其余 7 天按冬季日暮排夜景，可以切换日落时间。第 2 天若遇周三或博物馆休馆，可整天和第 3 天互换。遇大雨先拍车站、咖啡馆，把河桥留给晴天。</p>
 <p>若近期跨年出行，<a href="https://museum.toei-anim.co.jp/">东映动画博物馆</a> 2026 年 12 月 26 日至 2027 年 1 月 4 日闭馆。<a href="https://www.city.shibuya.tokyo.jp/kusei/hodo/hodo-2026/hodo_20261210.html">八公像</a> 预计 12 月 31 日 06:00 至次日 01:00 遮挡，改日拍摄。</p>
 <h3>留好补拍时间</h3><p>抵达晚了先保住东京站闸内镜头。灯墙、地下街和仲见世通放到第 5 天晚餐后。想收集纪念章，可在第 5 天下午经地下街时顺访 <a href="https://www.azalea.co.jp/shops/4018">Azalea「GIRLS BAND CRY STAMP GALLERY」</a>，以当天营业情况为准。<a href="https://girlsbandcrystamptour.com/spot/">官方盖章点</a>和动画里的取景点并不完全相同。</p>
-<h3>跑海边前先看回程</h3><p>第 6 天步行最长，优先拍矢向、神明神社和多摩川。第 7 天查<a href="https://rinkobus.jcld.jp/dianavi/timetable/detail/?s=1310&amp;t=020101">浮岛町公园入口回程</a>。第 8 天查<a href="https://www.city.kawasaki.jp/820/page/0000110742.html">川崎市巴士临海路线</a>。巴士时间为预留，需按出行日再查。夏季延后夜景，若回程不便就略过千鸟町。</p>
+<h3>跑海边前先看回程</h3><p>第 6 天步行最长，优先拍矢向、神明神社和多摩川。第 7 天查<a href="https://rinkobus.jcld.jp/dianavi/timetable/detail/?s=1200&amp;t=010101">殿町小学校前去程</a>和<a href="https://rinkobus.jcld.jp/dianavi/timetable/detail/?s=1310&amp;t=020101">浮岛町公园入口回程</a>。第 8 天查<a href="https://www.city.kawasaki.jp/820/page/0000110742.html">川崎市巴士临海路线</a>。巴士时间为预留，需按出行日再查。夏季延后夜景，若回程不便就略过千鸟町。</p>
 <h3>怎么拍得更像</h3><p>点击卡片上的图片打开对照。左右滑动或按方向键切换镜头，点单图可放大。按「收藏这帧」，再从顶部「找镜头 → 只看收藏」进入自己的拍摄清单。先找地面、窗框、灯箱等固定参照，再调整站位。手机横拍优先用 1×，狭窄大厅用 0.5×，路牌和人物用 2×。夜景从略降低曝光开始。</p>
 <p>只在开放区域短暂停留，不进住宅、后台或停车区域。车站不用闪光灯和脚架，不站盲道，不拍车票二维码与乘客正脸。店内先消费并问「写真を撮ってもいいですか」。演出日服从现场安排。</p>
 <p><a href="https://girls-band-cry.com/news/post-156.html">作品官方巡礼提醒</a>　<a href="https://railway.jr-central.co.jp/manners/index.html">JR 东海乘车礼仪</a>　<a href="https://www.tokyo-monorail.co.jp/">东京单轨</a>　<a href="https://www.keikyu.co.jp/">京急电铁</a></p>
@@ -1183,20 +1325,125 @@ const pad=n=>('0'+n).slice(-2),mm=t=>{let [h,m]=t.split(':').map(Number);return 
 const ep=p=>typeof p.ep==='number'?'第 '+p.ep+' 集':(!p.ep?'原型参考':p.ep==='宣传图/版权绘/封面'?'宣传图':p.ep==='剧场版总集篇后篇'?'总集篇 · 后篇':p.ep==='剧场版总集篇前篇'?'总集篇 · 前篇':p.ep)
 const tc=p=>p.t===''||p.t==null?'':pad(Math.floor(+p.t/60))+':'+pad(+p.t%60)
 const label=p=>ep(p)+(tc(p)?'  '+tc(p):'')
-const stops=days.flatMap(d=>d.stops), getS=k=>stops.find(s=>s.key===k), owner=id=>stops.find(s=>s.ids.includes(+id))
+// Keep the original photo and stop keys in either edition.
+const eight=days.slice()
+const walk='步行',tripDefaults=[
+ ['145–155','3–5','5–8','2–3','2–3','2–3','2–3','2–3','30–40','3–6','3–5','3–5'],
+ ['85–105','1–2','40–55','50–65','25–35','3–5','25–35'],
+ ['40–55','10–15','3–5','5–10','7–10','2–5','5–10','20–35','3–5','5–10','25–35','10–15'],
+ ['45–60','30–40','10–15','15–20','35–50','20–25','50–70','40–55','15–20','3–5','20–35'],
+ ['5–8','3–5','7–10','3–5','6–10','5–8','6–10','10–15','4–7','3–5','7–10','4–8','3–5','2–4','5–10','5–10'],
+ ['35–45','30–45','4–6','3–5','6–10','4–7','3–5','6–10','1–2','15–20','2–5','20–25','4–6','2–5','3–5','4–6','4–6','4–6','7–10'],
+ ['30–40','45–60','15–25','15–25','10–15','40–65','60–100','10–15','4–6','10–15'],
+ ['18–25','15–20','10–15','60–85','20–50','5–10','10–15','35–60','15–35']
+]
+const rideData={
+ '0-0':['新干线 Nozomi','在新大阪换东海道新干线「のぞみ」东京行，车程约 2 小时 30 分。经过品川继续坐，抵达东京站前 15 分钟开始拍。'],
+ '0-8':['JR 东海道线','从丸之内北口重新进站，乘横滨、小田原方向的 JR 东海道线普通车，约 18–20 分钟到川崎。走中央南检票口。'],
+ '1-0':['JR ＋ 西武池袋线','07:10 从川崎出发，东海道线上行至品川 → 山手线外环至池袋 → 西武池袋线所泽方向、停石神井公園的车。南口步行 12–18 分钟。'],
+ '1-2':['西武池袋线','步行回石神井公園站，搭保谷方向各停 1 站至大泉学園。北口沿大泉学园通步行约 15 分钟。'],
+ '1-3':['西武 ＋ JR 山手线','回大泉学園站，留出午餐时间。乘西武池袋线至池袋，转 JR 山手线内环新宿方向 2 站至高田马场，再步行。'],
+ '1-4':['地铁东西线','高田马场乘东京 Metro 东西线往西船桥，约 10 分钟直达九段下。走 2 号口，经田安门进入北之丸公园。'],
+ '2-0':['JR 东海道线 ＋ 山手线','08:20 从川崎乘 JR 东海道线东京方向，约 9 分钟到品川。换山手线外环往涩谷、新宿，约 14 分钟到涩谷。向樱丘町步行 8–12 分钟。'],
+ '2-7':['京王井之头线','走到涩谷站京王井之头线，乘吉祥寺方向急行或各停约 4–8 分钟到下北泽，出站后步行约 3 分钟。'],
+ '2-10':['京王井之头线','下北泽乘井之头线往涩谷，终点下车。穿过中心街向 PARCO 步行约 10 分钟。'],
+ '3-0':['JR ＋ 临海线','07:30 从川崎乘京滨东北线北行到大井町，出闸换临海线新木场方向到東京テレポート，步行约 10 分钟。'],
+ '3-1':['临海线','步行回東京テレポート，搭大崎方向临海线至大井町，出闸换 JR 京滨东北线。先在 2 番线一侧对照。'],
+ '3-2':['JR 京滨东北线','回到大井町站北行 1 番线，确认往品川、东京方向。乘 1 站约 3 分钟到品川，再按山手线内环标志找机位。'],
+ '3-4':['步行 ＋ 京急本线','步行回品川港南口，穿自由通路到高轮口方向换京急。乘南行且停平和島的普通、急行或特急。快特不停。沿途留出午餐时间。'],
+ '3-6':['京急本线 ＋ 机场线','步行约 20–25 分钟回平和島，搭停大鳥居的羽田机场方向列车，或在京急蒲田换机场线。大鳥居出站向南走约 15 分钟到桥北端。'],
+ '3-7':['京急机场线','原路回大鳥居，搭羽田机场方向列车 2 站到天空橋，再沿羽田岸步行约 15–20 分钟。'],
+ '3-10':['京急机场线','步行至天空橋，乘停羽田空港第3ターミナル的机场线列车 1 站。出站跟随展望台标识到 5 楼。'],
+ '5-0':['JR 南武线','08:00 从川崎乘南武线立川方向，各停约 21–23 分钟到武蔵溝ノ口，出站沿商街步行约 5 分钟。'],
+ '5-1':['JR 南武线各停','步行回武蔵溝ノ口，坐南武线往川崎的各站停车，车程约 16–18 分钟，在矢向下车。快速车不停。'],
+ '6-0':['JR 东海道线','07:45 从川崎乘 JR 东海道线小田原方向普通车，约 8 分钟到横滨。东口经水岸步道往港未来大桥走约 15–20 分钟。'],
+ '6-1':['京急本线 ＋ 大师线','原路步行回横滨站，乘京急品川方向快特或特急至京急川崎，转大师线往小島新田，在鈴木町下车。沿公共道路到河堤。'],
+ '6-2':['京急大师线','回鈴木町站，向小島新田方向坐 1 站到川崎大師，沿表参道步行约 8 分钟到仲见世和大山门。'],
+ '6-3':['京急大师线','原路回川崎大師站，继续往小島新田方向坐 2 站到大師橋，再沿公共道路走向河边。'],
+ '6-5':['临港巴士 川03','从殿町第二公园步行约 10–15 分钟至「殿町小学校前」。坐川03 往浮島バスターミナル，约 10 分钟到「浮島町公園入口」。白天班距长，先查去回班次，错过可叫车或略过。'],
+ '6-6':['临港巴士 川03','从「浮島町公園入口」乘川03 往川崎駅前，车程约 30 分钟，在「競輪場前」下车，向南步行约 15–20 分钟。若班次不合适，改乘出租车。'],
+ '7-3':['京急 ＋ 市巴士 川05','步行至八丁畷，乘京急普通车北行 1 站至京急川崎。走到 JR 川崎站东口 12 号站台，乘停「川崎マリエン前」的川05，约半小时下车。'],
+ '7-4':['市巴士 川05','在「川崎マリエン前」看站牌，乘途经「東扇島東公園前」的川05。部分班次走向不同，候车太久就叫车。下车先看回程站牌。'],
+ '7-7':['市巴士 川05','步行回「東扇島東公園前」，乘川05 往川崎駅，在「日本触媒前」下车，步行约 3–5 分钟至桥边。赶不上车就按实际时间顺延。'],
+ '7-8':['市巴士 川04','先确认回程班次。回到「日本触媒前」，核实往市営埠頭方向的站牌，乘川04 至「市営埠頭」。班次不衔接就省略此站，直接回川崎。']
+}
+for(const [i,d] of eight.entries())for(const [j,s] of d.stops.entries()){
+ s.mins=tripDefaults[i][j]
+ s.method=s.d===0&&s.n<=6?'站内步行':walk
+ if(rideData[s.key]){[s.method,s.travel]=rideData[s.key];s.transit=true}
+}
+const keys8=new Map(eight.flatMap(d=>d.stops).map(s=>[s.key,s]))
+function edit(k,changes){Object.assign(keys8.get(k),changes)}
+edit('0-1',{method:'下车',travel:'东京站下车，先看站台编号。到达站台就是拍摄起点，按现场通行规则找 18・19 番线方向。'})
+edit('0-1',{end:'16:17'})
+edit('0-2',{time:'16:25',end:'16:32'})
+edit('0-3',{end:'16:42'})
+edit('0-8',{time:'18:15',end:'18:25'})
+edit('1-0',{time:'09:00',end:'09:23'})
+edit('3-1',{end:'09:50'})
+edit('4-0',{travel:'08:20 从 JR 川崎站中央东口下到 Azalea，找 Sunlight 广场附近的丸福。'})
+edit('5-2',{time:'10:22'})
+edit('5-12',{time:'17:11'})
+edit('5-15',{time:'18:01',end:'18:14'})
+edit('5-17',{time:'18:41'})
+edit('6-0',{time:'08:30',end:'08:55'})
+edit('6-5',{time:'14:10',end:'14:40'})
+edit('6-8',{time:'17:31'})
+edit('7-3',{time:'13:10'})
+edit('7-7',{time:'17:40',end:'17:50'})
+edit('7-3',{mins:'65–85'})
+edit('7-4',{travel:'在「川崎マリエン前」乘停「東扇島東公園前」的川05，车程约 2 分钟。若等车太久，可经开放人行道步行约 15–20 分钟。到公园先查回程。'})
+edit('7-8',{time:'18:35',end:'18:50',mins:'25–45'})
+eight[6].info='早晨拍港未来天际线，之后沿京急大师线往海边走。先查殿町小学校前的川03 和浮岛回程，班次不合适就缩短午休或跳过浮岛。'
+const take=(key,patch={})=>({...keys8.get(key),...patch})
+const onlyThree=[
+ {...eight[0],title:'东京站',sub:'车窗 · 站台 · 丸之内',headline:'在东京站下车，沿红砖站舍走到北口',info:'按 16:00 到站示例。先拍闸内，丸之内南口出站，再沿广场向北。第一天只在东京站拍，晚上到川崎住宿。',finish:'从丸之内北口进站，乘 JR 东海道线普通车往横滨，约 18–20 分钟到川崎。含候车和进出站留 30–40 分钟。今晚只入住，灯墙留到第 3 天。',stops:eight[0].stops.slice(0,8).map(s=>take(s.key))},
+ {...eight[2],title:'涩谷',sub:'樱花坂 · 八公 · 西班牙坂',headline:'从樱花坂走到八公，留一场涩谷夜景',info:'08:20 从川崎出门，在品川换一次车。白天沿樱丘町、中心街和道玄坂慢拍。午后给补拍、休息和等灯亮留出时间，全天都在涩谷。',finish:'从八公广场进涩谷站，搭 JR 山手线内环去品川，换东海道线普通车往横滨至川崎。含候车换乘约 35–50 分钟。',stops:[
+ ...eight[2].stops.slice(0,7).map(s=>take(s.key)),
+ take('2-10',{time:'16:50',end:'17:25',method:walk,mins:'8–12',transit:false,travel:'从道玄坂经井之头通向 PARCO 步行，沿西班牙坂上坡找黑墙和海报。'}),
+ take('2-11',{time:'17:40',end:'18:20'})]},
+ {...eight[4],title:'川崎',sub:'东口 · 西口 · 电影街 · 灯墙',headline:'走一圈川崎站，晚上回到初遇的灯墙',info:'从中央南检票口外的大钟开始。上午穿过东西自由通路去 LAZONA 与 MUZA，午后逛东侧商店街，入夜回灯墙和仲见世通。全天步行。',finish:'沿仲见世通向西，走回 JR 川崎站中央东口约 5–10 分钟。晚上可在站前用餐，若当天要赶车，优先保留灯墙。',stops:[
+ take('0-8',{time:'07:55',end:'08:05',method:walk,mins:'2–5',transit:false,travel:'07:50 从 JR 川崎站东西自由通路出发，往中央南检票口走。',note:'在闸外公共通道拍摄，不必买票进站。避开早高峰的出闸人流。',shot:'从闸外找中央南检票口的绿色闸机，抬头取时钟和拱顶，对照仁菜抵达川崎的画面。'}),
+ take('0-9',{time:'08:12',end:'08:25',travel:'由中央东口下楼至 Azalea 地下街，在开放通道找天花板与扶梯。'}),
+ ...eight[4].stops.map(s=>take(s.key)),
+ take('0-10',{time:'19:00',end:'19:35',night:true,mins:'8–12',travel:'从登利亭附近向西走回 JR 川崎站中央东口，在树与玻璃墙之间找上午的机位。'}),
+ take('0-11',{time:'19:40',end:'20:00',night:true})
+ ]}
+]
+onlyThree.forEach((d,i)=>d.stops.forEach((s,j)=>{s.d=i;s.n=j+1}))
+const special3={
+ '4-0':{travel:'沿地下街开放通道走到 Sunlight 广场附近的丸福咖啡。',mins:'3–5'},
+ '4-1':{travel:'从地下街返回中央东口地面，在广场另一端看灯墙。',note:'先记下白天的站位，入夜再来对比灯光。别挡住人行通道。'},
+ '4-5':{note:'店铺翻修过，认招牌、街角和灯箱即可。'},
+ '4-6':{note:'可以先在连廊外取景。扶梯上不要逆走、奔跑或停留。'},
+ '4-9':{note:'「銀座街」与「銀柳街」是两条不同的商店街。'}
+}
+for(const s of onlyThree[2].stops)Object.assign(s,special3[s.key]||{})
+const shortKeys=new Set(onlyThree.flatMap(d=>d.stops.map(s=>s.key)))
+let shortPlan=new URL(location.href).searchParams.get('plan')==='3'
+const fromShot=/^#shot-(\d+)$/.exec(location.hash)
+if(fromShot&&!onlyThree.some(d=>d.stops.some(s=>s.ids.includes(+fromShot[1]))))shortPlan=false
+if(shortPlan)days.splice(0,days.length,...onlyThree)
+const originalDay=()=>shortPlan?[0,2,4][day]:day
+const currentDone=()=>stops.filter(s=>done.has(s.key)).length
+const currentFav=()=>stops.reduce((n,s)=>n+s.ids.filter(i=>fav.has(i)).length,0)
+const frameCount=()=>stops.reduce((n,s)=>n+s.ids.length,0)
+
+
+let stops=days.flatMap(d=>d.stops), getS=k=>stops.find(s=>s.key===k), owner=id=>stops.find(s=>s.ids.includes(+id))
 let prefs={};try{prefs=JSON.parse(localStorage.getItem('gbcThreePages_v1'))||{}}catch{}
-let done=new Set((Array.isArray(prefs.done)?prefs.done:[]).filter(k=>getS(k))),arrival=/^\d\d:\d\d$/.test(prefs.arrival)?prefs.arrival:'16:00',delay=[0,60,120,150].includes(prefs.delay)?prefs.delay:0
+let done=new Set((Array.isArray(prefs.done)?prefs.done:[]).filter(k=>keys8.has(k))),arrival=/^\d\d:\d\d$/.test(prefs.arrival)?prefs.arrival:'16:00',delay=[0,60,120,150].includes(prefs.delay)?prefs.delay:0
 let whole=false,day=0,active=days[0].stops[0],compact=false,allView=false,large=false,observer=null,focused=0
 let fav=new Set((Array.isArray(prefs.fav)?prefs.fav:[]).filter(id=>shots[id]))
 function save(){try{localStorage.setItem('gbcThreePages_v1',JSON.stringify({done:[...done],fav:[...fav],arrival,delay,kTerminal:$('kTerminal').value,kLanding:$('kLanding').value}));return true}catch{return false}}
 function timing(s){const offset=s.d===0?(s.n>=10?Math.max(0,mm(arrival)-960):mm(arrival)-960):s.night?delay:0;return hh(mm(s.time)+offset)+' – '+hh(mm(s.end)+offset)}
 function markText(s){return done.has(s.key)?icon('check')+(s.watch?'已看':'已拍'):icon('circle')+'打卡'}
 function status(){
- $('total').textContent=done.size+' / '+stops.length
+ $('total').textContent=currentDone()+' / '+stops.length
  document.querySelectorAll('[data-mark]').forEach(el=>{let s=getS(el.dataset.mark);el.innerHTML=markText(s);el.setAttribute('aria-pressed',done.has(s.key));el.closest('.card')?.setAttribute('data-done',done.has(s.key))})
 }
 function mark(s){done.has(s.key)?done.delete(s.key):done.add(s.key);save();status()}
-const nav=s=>a('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(s.nav||s.geo.join(','))+'&travelmode='+(s.transit||['1-0','1-2','1-3','1-4','2-0','2-7','2-10','3-0','3-1','3-2','3-4','3-6','3-7','3-10'].includes(s.key)?'transit':'walking'),icon('go')+'导航','nav-link')
+const nav=s=>a('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(s.nav||s.geo.join(','))+'&travelmode='+(s.transit?'transit':'walking'),icon('go')+'导航','nav-link')
 const mLink=p=>a(p.map,'Anitabi 原点 ↗')
 'use strict'
 const loadingPacks=new Map()
@@ -1270,7 +1517,7 @@ function card(s){
  let p=shots[s.lead],official=s.official?a(s.official[1],esc(s.official[0])+' ↗','linkout'):'<span class="linkout"></span>'
  return `<article class="card" id="s${s.key}" data-key="${s.key}"><div class="cardtop"><span class="num">${pad(s.n)}</span><button class="name" data-view="${s.lead}"><span class="time">${timing(s)}</span><h3>${s.title}${s.watch?' · 只看':s.optional?' · 可选':''}</h3></button>
  <button data-mark="${s.key}" class="stamp" aria-label="${s.title}打卡">${markText(s)}</button></div>
- <div class="travel">${icon('go')}<span>${s.travel}</span></div>
+ ${transportLine(s)}<div class="travel">${icon('go')}<span>${s.travel}</span></div>
  <div class="duo">${photo(s,p,false)}${photo(s,p,true)}</div>
  <div class="photoBar"><button data-view="${s.lead}"><span class="figNo">${label(p)}</span> · ${esc(p.kind)}</button><button data-view="${s.lead}">${icon('expand')} 看对照 · ${s.ids.length} 帧</button></div>
  <p class="shot">${s.shot}</p>${s.note?`<p class="note">${s.note}</p>`:''}
@@ -1280,9 +1527,210 @@ function renderTabs(){
  $('tabs').innerHTML=days.map((d,i)=>`<button class="tab" data-day="${i}" style="--c:${d.color};--bright:${['#ff6f8f','#58dbc9','#d8a0fd','#8abafa','#ffae70','#83e2ad','#ff9ba9','#aebeff'][i]}" aria-pressed="${i===day}"><span class="dayNum">${pad(i+1)}</span><span><strong>${d.title}</strong><small>${i===0?'抵达日 · ':''}${d.stops.length} 站 · ${d.stops.flatMap(s=>s.ids).length} 帧</small></span></button>`).join('')
 }
 const overviews=['新干线 → 丸之内 → 川崎东口初遇','石神井 → 东映大泉 → 武道馆 → 水道桥','樱花坂 → 下北泽大阶梯 → 涩谷夜景','台场 → 品川 → 大师桥 → 羽田','丸福 → 琴行旧址 → 吉野家 → CLUB CITTA’','沟口 → 横滨矢向 → 神明神社 → 多摩川','港未来 → 川崎大师 → 浮岛 → 大岛天桥','京町 → Marien → 东扇岛 → 千鸟桥']
-function overview(){
- $('routeGrid').innerHTML=days.map((d,i)=>'<button data-day="'+i+'" style="--c:'+d.color+'"><b>D'+pad(i+1)+'</b><strong>'+d.title+'</strong><time>'+timing(d.stops[0]).split(' – ')[0]+' – '+timing(d.stops.at(-1)).split(' – ')[1]+'</time><span>'+overviews[i]+'</span></button>').join('')
+const railSources={
+ west:['JR 西日本 · 机场特急','https://www.westjr.co.jp/travel-information/en/train-usage-guide/howto/pdf/haruka_timetable.pdf'],
+ central:['JR 东海 · 新干线','https://global.jr-central.co.jp/en/info/timetable/'],
+ tokyo:['JR 东京站','https://timetables.jreast.co.jp/timetable/list1039.html'],
+ kawa:['JR 川崎站','https://timetables.jreast.co.jp/timetable/list0526.html'],
+ shin:['JR 品川换乘','https://timetables.jreast.co.jp/timetable/list0788.html'],
+ shibu:['JR 涩谷站','https://timetables.jreast.co.jp/timetable/list0808.html'],
+ seibu:['西武石神井公園','https://www.seiburailway.jp/railway/station/shakujii-koen/'],
+ toei:['东映交通','https://museum.toei-anim.co.jp/access/'],
+ sub:['九段下站','https://www.tokyometro.jp/station/kudanshita/index.html'],
+ keio:['井之头线','https://www.keio.co.jp/train/station/in05_shimo-kitazawa/'],
+ rinkai:['临海线','https://www.twr.co.jp/route/tabid/118/Default.aspx'],
+ kk:['京急路线图','https://www.keikyu.co.jp/ride/kakueki/'],
+ daishi:['川崎大师交通','https://www.kawasakidaishi.com/access/'],
+ rgo:['浮岛去程 川03','https://rinkobus.jcld.jp/dianavi/timetable/detail/?s=1200&t=010101'],
+ rback:['浮岛回程 川03','https://rinkobus.jcld.jp/dianavi/timetable/detail/?s=1310&t=020101'],
+ kbus:['市巴士查班次','https://kcbn.bus-navigation.jp/'],
+ coast:['临海路线图','https://www.city.kawasaki.jp/820/page/0000110742.html'],
+ sta:['川崎站构内图','https://www.jreast.co.jp/estation/stations/526.html']
 }
+const backLegs=[
+ ['仲见世通','5–10',walk,'沿仲见世通向西，回到川崎站中央东口。若住西口，沿东西自由通路穿过车站。'],
+ ['水道桥','50–65','JR 中央・总武线 ＋ 京滨东北线','步行至水道桥站，搭中央・总武线各停往千叶方向到秋叶原。换京滨东北线南行，坐到川崎，避开蒲田终到车。'],
+ ['涩谷站','35–50','JR 山手线 ＋ 东海道线','从八公口进站，搭山手线内环往品川、东京，约 13 分钟到品川。换东海道线普通车往横滨，约 9–10 分钟至川崎。'],
+ ['羽田 T3','35–55','京急机场线 ＋ 本线','展望台下楼进京急站，优先选停京急川崎的横滨方向直通车，或在京急蒲田换乘横滨方向列车。京急川崎步行 5–10 分钟至 JR 川崎。'],
+ ['登利亭','8–12',walk,'沿商街向西走回中央东口。住西口可走 JR 东西自由通路，无需刷卡进站。'],
+ ['四季之道','5–10',walk,'沿 LAZONA 开放通道走到 JR 川崎站西口，闭店后绕行公共道路。'],
+ ['Hello Bridge','10–15',walk,'沿市役所通向西走，经京急川崎一带返回 JR 川崎站东口。'],
+ ['市营码头','45–75','市巴士 川04','从「市営埠頭」坐川04 往川崎駅。若跳过货场，从「日本触媒前」坐停川崎駅的回程车，优先保证回到市区。']
+]
+const airportLegs=[
+ ['关西机场站','新大阪','50–60','JR 特急 HARUKA','出关、取行李、购票和候车另留 90–120 分钟。T2 再加 15–25 分钟。乘京都方向的「はるか」，经过大阪后在新大阪下车。'],
+ ['新大阪','东京站','145–155','东海道新干线 Nozomi','换乘另留 25–35 分钟。沿新干线换乘口上楼，乘「のぞみ」东京行，终点东京站下车。']
+]
+const shortReturn=['东京站北口','30–40','JR 东海道线','从丸之内北口进站，搭东海道线普通车往横滨、小田原方向。车程约 18–20 分钟，在川崎下车入住。']
+function homeTrip(){
+ let [from,mins,method,note]=shortPlan&&day===0?shortReturn:shortPlan&&day===2?backLegs[0]:backLegs[originalDay()]
+ return [from,'JR 川崎站',mins,method,note]
+}
+function sourceTags(){
+ const set=shortPlan?[['west','central','tokyo'],['kawa','shin','shibu'],['sta','kawa']]:[['west','central','tokyo'],['seibu','toei','sub'],['kawa','shin','shibu','keio'],['rinkai','kk'],['sta','kawa'],['kawa'],['kk','daishi','rgo','rback'],['kbus','coast']]
+ return set[day].map(k=>a(railSources[k][1],railSources[k][0]+' ↗')).join('')
+}
+// Endpoints of contiguous transfer groups, numbered in the selected schedule.
+const groups8=[
+ [[8,'丸之内北口','站内 ＋ 广场步行'],[9,'川崎站'],[12,'仲见世通','步行 · 经地下街、灯墙']],
+ [[1,'石神井公园'],[3,'东映大泉','步行 ＋ 西武池袋线'],[4,'高田马场'],[5,'北之丸'],[7,'水道桥','步行 · 经武道馆']],
+ [[1,'樱花坂'],[7,'道玄坂','步行 · 经八公、中心街'],[8,'下北泽'],[10,'大阶梯','步行 · 经 CLUB Que'],[11,'西班牙坂'],[12,'涩谷站']],
+ [[1,'台场'],[2,'大井町'],[3,'品川站'],[4,'乐水桥'],[5,'平和岛站'],[6,'录音棚'],[7,'大师桥'],[8,'天空大桥'],[10,'H 区','步行 · 经 Zepp Haneda'],[11,'羽田 T3']],
+ [[1,'丸福咖啡'],[3,'LAZONA','步行 · 经东口灯墙'],[5,'MUZA 广场','步行 · 经琴行旧址'],[7,'MUZA 空桥','步行 · 经吉野家'],[10,'银座街','步行 · 经京急川崎'],[13,'喷泉广场','步行 · 经小川町'],[16,'登利亭','步行 · 经 CLUB CITTA’']],
+ [[1,'沟口剧场'],[2,'矢向站'],[7,'神明神社','步行 · 经矢向汤、红邮筒'],[10,'多摩川','步行 · 经河原町外围'],[12,'神明神社','步行 · 河堤折返'],[18,'吉野家','步行 · 经南河原公园'],[19,'四季之道']],
+ [[1,'横滨港未来'],[2,'铃木町'],[3,'川崎大师'],[4,'大师桥'],[5,'殿町堤道'],[6,'浮岛'],[7,'大岛三丁目'],[10,'Hello Bridge','步行 · 经大岛天桥']],
+ [[3,'京町','步行 · 经元木、天飞隧道'],[4,'川崎 Marien'],[5,'东公园'],[7,'海角广场','步行 · 经潮入之池'],[8,'千鸟桥'],[9,'市营码头']]
+]
+const groups3=[
+ [[6,'丸之内南口','下车后经南换乘口步行'],[8,'丸之内北口','沿红砖站舍步行']],
+ [[1,'樱花坂'],[2,'八公广场'],[4,'MODI','步行 · 经中心街'],[7,'道玄坂','步行 · 经雷诺阿'],[8,'西班牙坂'],[9,'涩谷站']],
+ [[3,'丸福咖啡','步行 · 经大钟、地下街'],[5,'LAZONA','步行 · 经东口灯墙'],[7,'MUZA 广场','步行 · 经琴行旧址'],[9,'MUZA 空桥','步行 · 经吉野家'],[12,'银座街','步行 · 经京急川崎'],[15,'喷泉广场','步行 · 经小川町'],[18,'登利亭','步行 · 经 CLUB CITTA’'],[19,'初遇灯墙'],[20,'仲见世通']]
+]
+function mainLegs(){
+ const legs=day===0?airportLegs.map((r,i)=>[...r,'airport'+i]):[]
+ let from=day===0?'东京站':'JR 川崎站',pos=day===0?1:0
+ for(const [end,to,method] of (shortPlan?groups3:groups8)[day]){
+   const seq=days[day].stops.slice(pos,end)
+   const total=[0,0]
+   for(const stop of seq)stop.mins.split('–').forEach((v,i)=>total[i]+=Number(v))
+   legs.push([from,to,total.join('–'),method||seq[0].method,seq[0].travel,seq.map(s=>s.key).join(',')])
+   pos=end;from=to
+ }
+ const back=homeTrip();back[0]=from
+ legs.push([...back,'back'])
+ return legs
+}
+
+function minutes(m){return m==='145–155'?'约 2 小时 30 分':m+' 分'}
+function timeOne(s){return timing(s).split(' – ')[0]}
+function timeLast(s){return timing(s).split(' – ')[1]}
+function intervalBreak(s){
+ if(shortPlan&&s.key==='2-6')return `<div class="interlude"><b>13:05 后 · 涩谷自由补拍</b>沿道玄坂回八公广场，14:00 左右补拍人流和路口。15:00 后在中心街休息、吃点东西。${hh(16*60+35+delay)} 回到道玄坂，准备上西班牙坂。</div>`
+ if(shortPlan&&s.key==='4-15')return '<div class="interlude"><b>晚餐和灯墙</b>如果晚饭还没吃，可等拍完再去。当天重点是灯墙夜景，赶车时可以省略仲见世通。</div>'
+ return ''
+}
+function dayLegFrom(s){return s.n>1?days[day].stops[s.n-2].short:day===0?'新大阪':'JR 川崎站'}
+function transportLine(s){
+ const s0=s.n===1&&day===0
+ const entry=s0?'新大阪 → 东京站':dayLegFrom(s)+' → '+s.short
+ return `<button data-steps="${s.key}" class="legTitle">${icon('go')}<span>${esc(entry)} · ${esc(s.method)} · ${minutes(s.mins)}</span>${icon('next')}</button>`
+}
+function journeyPanel(anchor){
+ const d=days[day]
+ const draw=(key,from,to,m,type,note,when,action='')=>`<section class="legDetail" id="ride-${key}"><div class="legTop"><strong>${esc(from)} → ${esc(to)}</strong><time>${minutes(m)}</time></div><div class="legSub">${esc(type)}<em>${esc(when)}</em></div><p>${esc(note)}</p>${action}</section>`
+ const airport=day===0?airportLegs.map(([from,to,m,type,note],i)=>draw('airport'+i,from,to,m,type,note,'车上用时',i?'':'<button data-airport>乘车图解和日文购票卡 ↗</button>')).join(''):''
+ const rows=d.stops.map((s,i)=>{
+   if(day===0&&!i)return `<div class="railPause" id="ride-0-0"><b>${timeOne(s)}　拍车窗与座位</b><button data-jump="0-0">看第 01 站 ↗</button></div>`
+   const prev=d.stops[i-1],first=!i
+   let when=first?'首站 '+timeOne(s):'到 '+timeOne(s)+' 开拍'
+   const target=`<div class="toStop"><button data-jump="${s.key}">看第 ${pad(s.n)} 站 ${icon('arrow')}</button>${routeDirections(prev,s)}</div>`
+   return draw(s.key,dayLegFrom(s),s.short,s.mins,s.method,s.travel,when,target)+intervalBreak(s)
+ }).join('')
+ const [from,to,m,type,note]=homeTrip()
+ const end=draw('back',from,to,m,type,note,timeLast(d.stops.at(-1))+' 收工后')
+ panel('D'+(day+1)+' · '+d.title+'逐站交通',`<div class="railDetails"><div class="railIntro">起点按 JR 川崎站计算，首日从关西机场出发。除单列的车程外，用时含步行、候车和换乘，不含吃饭和拍照。时间均为日本当地估算，请按实际班次调整。<div class="railSources">${sourceTags()}</div></div>${airport+rows+end}</div>`)
+ const focusKeys=anchor?anchor.split(','):[];anchor=focusKeys[0];if(anchor&&$('ride-'+anchor)){
+  const row=$('ride-'+anchor)
+  focusKeys.forEach(k=>$('ride-'+k)?.classList.add('rideFocus'));$('panel').scrollTop+=row.getBoundingClientRect().top-$('contents').getBoundingClientRect().top
+ }
+}
+function routeDirections(prev,s){
+ if(s.noNav||s.d===0&&s.n<=6||s.station||prev?.noNav||prev?.station)return ''
+ const place=p=>p.nav||p.geo.join(',')
+ const url='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(prev?place(prev):'JR川崎駅 神奈川県')+'&destination='+encodeURIComponent(place(s))+'&travelmode='+(s.transit?'transit':'walking')
+ return a(url,'Google 路线 ↗')
+}
+
+
+// The diagram is schematic. Each path selects a day's routes, never a turn-by-turn path.
+const ink8=[
+ ['M45 36H406V76L333 149V236L285 284',[[45,36,'关西机场',0,29],[155,36,'新大阪',0,29],[406,36,'东京站',60,6]],[406,77]],
+ ['M285 284L321 236V148L268 95H55 M175 95L204 130H245',[[55,95,'练马',0,28],[175,95,'池袋',-21,34],[244,130,'九段下',0,-12]],[109,95]],
+ ['M285 284L309 236V162H53',[[53,162,'下北泽',0,29],[174,162,'涩谷',0,29]],[220,162]],
+ ['M285 284L345 236V193H452L493 152 M345 193V205L374 234H444',[[333,149,'品川',47,4],[493,152,'台场',0,-14],[444,234,'羽田',44,5]],[412,193]],
+ ['M285 284m-30 0a30 30 0 1 1 60 0a30 30 0 1 1 -60 0',[[285,284,'川崎',-5,-47]],[285,284]],
+ ['M51 230H99L150 281H251',[[51,230,'沟口',0,28],[150,281,'矢向',0,-15]],[88,230]],
+ ['M60 337H170L223 284H255 M315 284H490',[[60,337,'横滨',0,-15],[371,284,'川崎大师',0,-15],[490,284,'浮岛',0,-15]],[123,337]],
+ ['M302 308L331 337H486 M268 307L238 337',[[238,337,'京町',0,26],[394,337,'千鸟桥',0,-15],[486,337,'东扇岛',0,-15]],[330,337]]
+]
+const ink3=[
+ ['M64 53H454V180L342 292H300',[[64,53,'关西机场',0,-17],[247,53,'新大阪',0,-17],[454,53,'东京站',0,-17],[454,144,'丸之内',-58,5]],[367,53]],
+ ['M298 292L250 244V173H64',[[64,173,'涩谷',0,-17],[250,173,'品川',0,-17]],[157,173]],
+ ['M300 292H188L150 330H76 M300 292H430L468 330',[[300,292,'川崎站',0,38],[76,330,'西口 · MUZA',18,-19],[468,330,'东口 · 灯墙',-7,30]],[300,292]]
+]
+function routeSketch(){
+ const paths=shortPlan?ink3:ink8
+ const tags=shortPlan?[[146,84,'HARUKA'],[318,84,'Nozomi'],[146,210,'山手线'],[191,244,'东海道线'],[430,245,'东海道线'],[98,129,'樱花坂 · 八公'],[308,155,'换乘'],[91,358,'LAZONA'],[492,307,'仲见世通']]:[[102,24,'HARUKA'],[276,24,'NOZOMI'],[450,112,'东海道线'],[130,367,'港未来'],[476,212,'东京湾']]
+ const links=paths.map(([line],i)=>`<path d="${line}" stroke="white" stroke-width="13"/><path d="${line}" stroke="${days[i].color}" stroke-width="${i===day?9:6}" opacity="${i===day?1:.78}"/>`)
+ const labels=paths.map(([,nodes,[x,y]],i)=>{
+  let c=days[i].color
+  return `<g data-net="${i}" class="netLine" tabindex="0" role="button" aria-label="查看第 ${i+1} 天交通 · ${days[i].title}" aria-pressed="${i===day}">
+   <path d="${paths[i][0]}" fill="none" stroke="transparent" stroke-width="18"/>
+   ${nodes.map(([px,py,name,ox,oy])=>`<circle cx="${px}" cy="${py}" r="7" fill="white" stroke="${c}" stroke-width="4"/><text x="${px+ox}" y="${py+oy}">${name}</text>`).join('')}
+   <g transform="translate(${x} ${y})"><rect x="-26" y="-18" width="52" height="36" rx="13" fill="transparent" stroke="${i===day?c:'none'}" stroke-width="2"/><rect x="-22" y="-14" width="44" height="28" rx="10" fill="${c}"/><text class="netID" y="6">D${i+1}</text></g></g>`
+ })
+ return `<svg class="railSVG" viewBox="0 0 550 380" role="group" aria-label="行程总路线示意图，选择线路查看当天交通">
+ <defs><pattern id="dotGrid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#b0b6bf" opacity=".38"/></pattern></defs>
+ <path d="M0 0H550V380H0Z" fill="url(#dotGrid)"/>
+ <path d="${shortPlan?'M550 85H510V156L397 274V290H550Z':'M550 91H506L467 130H424L385 169V216H429L471 258H549Z M550 295H520L475 339H416L376 379H550Z M0 351H66L94 380H0Z'}" fill="#dceff5"/>
+ <g fill="none" stroke-linejoin="round" stroke-linecap="round">${links.join('')}</g>
+ ${tags.map(([x,y,t])=>`<text x="${x}" y="${y}" class="netTag">${t}</text>`).join('')}
+ ${labels.join('')}</svg>`
+}
+function drawBoard(){
+ const d=days[day],legs=mainLegs()
+ $('netMap').innerHTML=routeSketch()
+ $('routeHeading').textContent='D'+(day+1)+'  '+d.title
+ $('routeHours').textContent=timeOne(d.stops[0])+' – '+timeLast(d.stops.at(-1))+' 拍摄'
+ $('routeMain').innerHTML=legs.map(([from,to,m,type,note,key])=>`<button class="rideRow" data-steps="${key}" aria-label="${esc(from)}到${esc(to)} · ${esc(type)} · ${minutes(m)}"><span class="littleStop"></span><span class="rideText"><strong>${esc(from)} <i>→</i> ${esc(to)}</strong><small>${esc(type)}</small></span><time>${minutes(m)}</time>${icon('next')}</button>`).join('')
+ $('routeHint').textContent=day===0?'前两段为车程，新大阪换车另留 25–35 分钟。其余为途中预留，拍照时间另计。':'用时含步行、候车和换乘，不含用餐、拍照。点一段查看详细走法。'
+ $('boardShot').innerHTML='拍摄行程 '+icon('arrow')
+ $('boardCount').textContent='逐站交通 · '+d.stops.length+' 站'
+ $('routeGrid').innerHTML=days.map((item,i)=>`<button data-day="${i}" style="--c:${item.color}"><b>D${pad(i+1)}</b><strong>${esc(item.title)}</strong><time>${timeOne(item.stops[0])} – ${timeLast(item.stops.at(-1))}</time><span>${shortPlan?['新干线 → 东京站 → 丸之内','樱花坂 → 八公 → 道玄坂 → 西班牙坂','大钟 → LAZONA → MUZA → 电影街 → 灯墙'][i]:overviews[i]}</span></button>`).join('')
+}
+function versionText(){
+ document.body.classList.toggle('shortPlan',shortPlan)
+ $('eightButton').setAttribute('aria-pressed',!shortPlan)
+ $('threeButton').setAttribute('aria-pressed',shortPlan)
+ $('heroArea').textContent=shortPlan?'东京站 · 涩谷 · 川崎':'东京 · 川崎 · 横滨'
+ $('heroEdition').textContent=shortPlan?'三日巡礼':'三城巡礼'
+ document.title='哭泣少女乐队｜'+$('heroArea').textContent+'｜'+days.length+' 日巡礼摄影路线'
+ $('stats').innerHTML=`<span><b>${days.length}</b> 天行程</span><span><b>${stops.length}</b> 站巡礼</span><span><b>${frameCount()}</b> 帧对照</span>`
+ $('versionHint').textContent=shortPlan?'住川崎站附近 · 东京站、涩谷、川崎各拍一天':'住川崎站附近 · 前四天以东京为主，后四天走川崎和横滨'
+ $('listDays').textContent=shortPlan?'三日时间表':'八日时间表'
+ $('railRemark').textContent='采用日本当地时间。这里列出每天第一站和最后一站的拍摄时间，点击日期查看具体机位。'
+ $('footName').textContent=shortPlan?'三日巡礼手帖':'三城巡礼手帖'
+}
+function switchTrip(useThree){
+ if(useThree===shortPlan)return
+ shortPlan=useThree
+ days.splice(0,days.length,...(shortPlan?onlyThree:eight))
+ stops=days.flatMap(d=>d.stops)
+ const url=new URL(location.href);url.hash=''
+ if(shortPlan)url.searchParams.set('plan','3');else url.searchParams.delete('plan')
+ try{history.replaceState(null,'',url)}catch{}
+ $('outline').open=false
+ versionText();openDay(0,false)
+}
+function chooseFromBoard(n){
+ openDay(n,false)
+ if(innerWidth<=820)$('boardTravel').scrollIntoView({block:'start'})
+}
+function initBoard(){
+ versionText()
+ $('threeButton').onclick=()=>switchTrip(true)
+ $('eightButton').onclick=()=>switchTrip(false)
+ $('boardShot').onclick=()=>q('.day-head').scrollIntoView({block:'start'})
+ $('boardCount').onclick=()=>journeyPanel()
+ $('dayRide').onclick=()=>journeyPanel()
+ $('returnBoard').onclick=()=>$('routes').scrollIntoView({block:'start'})
+ $('boardMap').onclick=()=>{allView=true;whole=true;toggleMap(true)}
+ $('netMap').onclick=e=>{const g=e.target.closest('[data-net]');if(g)chooseFromBoard(+g.dataset.net)}
+ $('netMap').onkeydown=e=>{if(['Enter',' '].includes(e.key)&&e.target.dataset.net){e.preventDefault();chooseFromBoard(+e.target.dataset.net)}}
+}
+
+
+function overview(){drawBoard()}
 function renderTimeline(){
  overview()
  document.body.classList.toggle('firstDay',day===0)
@@ -1292,10 +1740,11 @@ function renderTimeline(){
  $('headline').textContent=d.headline
  $('description').textContent=d.info
  $('setting').innerHTML=day===0?`<label>新干线到东京 <input type="time" id="arrive" step="60" value="${arrival}"></label><div>示例时间 · 可修改</div>`:
- `<label>按日落调整 <select id="light">${[0,60,120,150].map((v,i)=>`<option value="${v}" ${delay===v?'selected':''}>${['16:30 左右','17:30 左右','18:30 左右','19:00 左右'][i]}</option>`).join('')}</select></label><div>第 2–8 天傍晚联动</div>`
+ `<label>按日落调整 <select id="light">${[0,60,120,150].map((v,i)=>`<option value="${v}" ${delay===v?'selected':''}>${['16:30 左右','17:30 左右','18:30 左右','19:00 左右'][i]}</option>`).join('')}</select></label><div>第 2–${days.length} 天傍晚联动</div>`
  $('notice').textContent=day===0&&(mm(arrival)>=1080||mm(arrival)<360)?'先确认车站开放时间和末班车。晚到优先拍东京站闸内，川崎夜景可移至第 5 天。':day===0&&mm(arrival)<960?'较早抵达可先入住和吃晚饭。已为川崎灯墙保留入夜后的时间。':day>0&&delay?'已按日落推迟夜景 '+delay+' 分钟，白天的安排不变。多出的时间适合用餐和休息。':''
+ if(shortPlan&&day===0)$('notice').textContent=mm(arrival)>=1080||mm(arrival)<360?'晚到先拍闸内，留好从东京到川崎的时间，确认末班车。':''
  $('quick').innerHTML='<option value="">跳转站点</option>'+d.stops.map(s=>`<option value="${s.key}">${pad(s.n)}　${s.title}</option>`).join('')
- $('cards').innerHTML=d.stops.map(card).join('')
+ $('cards').innerHTML=d.stops.map(s=>card(s)+intervalBreak(s)).join('')
  $('finish').textContent=d.finish
  $('nextDay').innerHTML=day<days.length-1?'下一天 · '+days[day+1].title+icon('arrow'):'查看我的打卡'+icon('tick')
  status()
@@ -1313,14 +1762,15 @@ function jump(s){
  active=s;whole=false;allView=false;focused=Date.now()+900
  fit();$('s'+s.key).scrollIntoView({block:'start'})
 }
-function region(s){return s.d===0?(s.n<=8?1:2):s.d===5?(s.n===1?1:2):s.d===6?(s.n===1?1:s.n<=5?2:s.n===6?3:4):s.d===7?(s.n<4?1:s.n<=7?2:3):0}
+function region(s){if(shortPlan)return 0;return s.d===0?(s.n<=8?1:2):s.d===5?(s.n===1?1:2):s.d===6?(s.n===1?1:s.n<=5?2:s.n===6?3:4):s.d===7?(s.n<4?1:s.n<=7?2:3):0}
 function setActive(s){
  let moved=region(s)!==region(active)||whole
  whole=false
  active=s;showInfo()
  if(!allView){if(moved||!map.getBounds().contains(s.geo))fit();else drawPins()}
 }
-const namesByDay={0:['东京站','川崎东口'],5:['沟口','矢向至川崎西口'],6:['港未来','川崎大师沿线','浮岛','大岛至车站'],7:['京町','东扇岛','千鸟町']}
+const namesFull={0:['东京站','川崎东口'],5:['沟口','矢向至川崎西口'],6:['港未来','川崎大师沿线','浮岛','大岛至车站'],7:['京町','东扇岛','千鸟町']}
+const namesByDay=new Proxy(namesFull,{get:(obj,k)=>shortPlan?undefined:obj[k]})
 function clusters(){
  return (namesByDay[day]||[]).map((name,i)=>{
  let ss=days[day].stops.filter(s=>region(s)===i+1),s=ss[0],last=ss.at(-1)
@@ -1338,7 +1788,7 @@ function stopTools(s){
 }
 function showInfo(){
  const s=active,p=shots[s.lead],id=p.id
- const dayList=allView?`<div class="mapstatus"><b>8 天 · ${stops.length} 个停靠时段</b></div><div class="tripDays">${days.map((d,i)=>`<button data-mapday="${i}" style="--day:${d.color}">D${i+1}</button>`).join('')}</div>`:''
+ const dayList=allView?`<div class="mapstatus"><b>${days.length} 天 · ${stops.length} 个停靠时段</b></div><div class="tripDays">${days.map((d,i)=>`<button data-mapday="${i}" style="--day:${d.color}">D${i+1}</button>`).join('')}</div>`:''
  const groups=whole&&!allView&&namesByDay[day]&&map.getZoom()<14?'<div class="groupLinks">'+clusters().map(g=>'<button data-group="'+g.s.key+'"><b>'+g.range+'</b> '+g.name+' ›</button>').join('')+'</div>':''
  $('mapInfo').innerHTML=dayList||groups||`<div class="currentPin"><button class="peek" data-view="${id}" aria-label="看对照图 · ${esc(s.short)}"><img ${picture(id)} alt=""><span>${icon('camera')} ${s.ids.length}</span></button><div class="pinDesc"><div><b>${pad(s.n)}　${esc(s.short)}</b><time>${timing(s).split(' – ')[0]}</time></div><p title="${esc(s.location)}">${esc(s.location)}</p></div><button class="pickPrev" aria-label="上一站" data-seek="-1" ${s.n===1?'disabled':''}>${icon('prev')}</button><button class="pickNext" aria-label="下一站" data-seek="1" ${s.n===days[day].stops.length?'disabled':''}>${icon('next')}</button></div>${stopTools(s)}`
  $('mapInfo').dataset.view=dayList?'all':groups?'groups':'spot'
@@ -1608,7 +2058,7 @@ function drawPins(){
  pins.clearLayers()
  if(whole&&!allView&&namesByDay[day]&&$('mapInfo').dataset.view!==(map.getZoom()<14?'groups':'spot'))showInfo()
  if(allView&&map.getZoom()<13){
- let anchor=[[35.6815,139.767],[35.7312,139.63],[35.66,139.687],[35.5785,139.75],[35.531,139.697],[35.542,139.682],[35.4656,139.628],[35.505,139.774]]
+ let anchor=shortPlan?[[35.6815,139.767],[35.659,139.701],[35.53,139.697]]:[[35.6815,139.767],[35.7312,139.63],[35.66,139.687],[35.5785,139.75],[35.531,139.697],[35.542,139.682],[35.4656,139.628],[35.505,139.774]]
  let occupied=[],sz=map.getSize()
  days.forEach((d,i)=>{
  let point=map.latLngToContainerPoint(anchor[i]),pos=point
@@ -1678,7 +2128,7 @@ function fit(){
  })
  let group=chosen.flatMap(d=>d.stops).filter(s=>allView||whole||region(s)===region(active))
  let b=L.latLngBounds(group.map(s=>s.geo))
- map.fitBounds(b,{paddingTopLeft:[42,68],paddingBottomRight:[65,45],maxZoom:allView?11:[17,12,14,12,16,15,15,15][day],animate:false})
+ map.fitBounds(b,{paddingTopLeft:[42,68],paddingBottomRight:[65,45],maxZoom:allView?11:[17,12,14,12,16,15,15,15][originalDay()],animate:false})
  showInfo();drawPins()
 }
 function toggleMap(force){
@@ -1704,7 +2154,7 @@ let ticking=false
 window.addEventListener('scroll',()=>{
  document.body.classList.toggle('pastMap',$('mapside').getBoundingClientRect().bottom<innerHeight*.45||large);if(large||ticking||Date.now()<focused||allView)return
  ticking=true;requestAnimationFrame(()=>{
- let cards=[...$('cards').children]
+ let cards=[...$('cards').querySelectorAll('article[data-key]')]
  let current=cards.find(el=>el.getBoundingClientRect().bottom>Math.min(280,innerHeight*.4))
  if(current&&current.getBoundingClientRect().top<innerHeight&&current.dataset.key!==active.key)setActive(getS(current.dataset.key))
  ticking=false
@@ -1746,11 +2196,22 @@ function panel(title,html){
  $('panel').scrollTop=0
 }
 function openGuide(){
- panel('行前指南',$('guide').innerHTML)
+ const g=$('guide').content.cloneNode(true)
+ if(shortPlan){
+  const p=g.querySelector('.prose')
+  let title=[...p.querySelectorAll('h3')]
+  title[0].nextElementSibling.textContent='上海飞关西机场，乘 JR 特急 HARUKA 去新大阪，换东海道新干线 Nozomi 到东京站。建议连住川崎站附近。第 1 天拍东京站和丸之内，傍晚去川崎入住。第 2 天经品川到涩谷，第 3 天步行拍川崎。'
+  title[2].nextElementSibling.textContent='首日用 16:00 到东京作示例，按新干线票面时间修改。第 2、3 天可以按日落时间推迟傍晚拍摄，午后空档用于补拍、休息。'
+  title[2].nextElementSibling.nextElementSibling.remove()
+  title[3].nextElementSibling.innerHTML='第 1 天晚到优先拍闸内。第 2 天在涩谷补拍白天的街景。第 3 天留下晚上的灯墙，白天可顺访 <a href="https://www.azalea.co.jp/shops/4018">Azalea 巡礼盖章处 ↗</a>。'
+  title[4].nextElementSibling.remove();title[4].remove()
+ }
+ const holder=document.createElement('div');holder.append(g);panel('行前指南',holder.innerHTML)
  $('openRail').onclick=airportShow
 }
 function about(){
  panel('地图、资料与署名',$('about').innerHTML)
+ if(shortPlan)q('#contents .prose h3').insertAdjacentHTML('afterend','<p>当前三日版从下述八日版中选出 '+stops.length+' 个停靠时段、'+frameCount()+' 帧。打卡、收藏与完整版共用。</p>')
  let refs=new Map()
  for(let p of Object.values(shots))refs.set(p.url.split('#')[0],p.author)
  $('refList').innerHTML=[...refs].map(([url,t])=>a(url,esc(t)+' ↗')).join('')
@@ -1762,13 +2223,13 @@ function results(){
  $('results').innerHTML=`<p class="empty">${arr.length?arr.length+' 个镜头 · 选择一帧查看实拍':'没有匹配镜头。点对照图下方的「收藏这帧」后，可在这里查看。'}</p>`+arr.map(([s,p])=>`<button class="result" data-view="${p.id}"><img loading="lazy" ${picture(p.id)} alt=""><span class="text"><small>D${s.d+1}　${label(p)}　${esc(p.kind)}</small><b>${s.title}</b></span>${icon('next')}</button>`).join('')
 }
 function finder(){
- const eps=Array.from(new Set(Object.values(shots).map(ep))).sort((a,b)=>(parseInt(a.substring(2))||90)-(parseInt(b.substring(2))||90))
- panel('查找动画镜头',`<div class="find"><input id="findInput" type="search" placeholder="地名、角色或 07:45" aria-label="查找镜头"><select id="findEp" aria-label="按集数筛选"><option value="">全部</option>${eps.map(e=>`<option>${e}</option>`).join('')}</select></div><label class="favOnly"><input id="favOnly" type="checkbox">只看收藏 · ${fav.size}</label><div id="results"></div>`)
+ const eps=Array.from(new Set(stops.flatMap(s=>s.ids.map(id=>ep(shots[id]))))).sort((a,b)=>(parseInt(a.substring(2))||90)-(parseInt(b.substring(2))||90))
+ panel('查找动画镜头',`<div class="find"><input id="findInput" type="search" placeholder="地名、角色或 07:45" aria-label="查找镜头"><select id="findEp" aria-label="按集数筛选"><option value="">全部</option>${eps.map(e=>`<option>${e}</option>`).join('')}</select></div><label class="favOnly"><input id="favOnly" type="checkbox">只看收藏 · ${currentFav()}</label><div id="results"></div>`)
  $('favOnly').onchange=results;$('findInput').oninput=results;$('findEp').onchange=results;results();$('findInput').focus()
 }
 function checklist(today=false){
  let ss=today?days[day].stops:stops
- panel(today?'当天选站 · '+days[day].title:'打卡清单 · '+done.size+' / '+stops.length,`<div class="empty">${today?'选择站名返回行程。':(save()?'勾选的记录保存在本机浏览器。':'当前浏览器不支持本地保存，记录只在此页面有效。')}</div>`+ss.map(s=>`<div class="result"><button class="text" style="text-align:left" data-jump="${s.key}"><small class="time">D${s.d+1} · ${pad(s.n)}　${timing(s)}</small><b>${s.title}</b></button><button class="stamp" data-mark="${s.key}" aria-pressed="${done.has(s.key)}">${markText(s)}</button></div>`).join(''))
+ panel(today?'当天选站 · '+days[day].title:'打卡清单 · '+currentDone()+' / '+stops.length,`<div class="empty">${today?'选择站名返回行程。':(save()?'勾选的记录保存在本机浏览器。':'当前浏览器不支持本地保存，记录只在此页面有效。')}</div>`+ss.map(s=>`<div class="result"><button class="text" style="text-align:left" data-jump="${s.key}"><small class="time">D${s.d+1} · ${pad(s.n)}　${timing(s)}</small><b>${s.title}</b></button><button class="stamp" data-mark="${s.key}" aria-pressed="${done.has(s.key)}">${markText(s)}</button></div>`).join(''))
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button')
@@ -1777,10 +2238,16 @@ document.addEventListener('click',e=>{
  if('seek'in t)seekStop(+t.seek)
  else if('mapday'in t)mapDay(+t.mapday)
  else if('close'in t)b.closest('dialog').close()
- else if('day'in t){if(b.closest('#outline'))$('outline').open=false;openDay(+t.day)}
+ else if('steps'in t)journeyPanel(t.steps)
+ else if('airport'in t)airportShow()
+ else if('day'in t){
+  if(b.closest('#outline')){$('outline').open=false;openDay(+t.day)}
+  else if(q('.railBoard').getBoundingClientRect().bottom>180){openDay(+t.day,false);if(q('.railBoard').getBoundingClientRect().top<0)q('.railBoard').scrollIntoView({block:'start'})}
+  else openDay(+t.day)
+ }
  else if('group'in t)intoRegion(getS(t.group))
  else if('fav'in t){let id=+t.fav;if(fav.has(id))fav.delete(id);else fav.add(id);save();paintFrame()}
- else if('mark'in t){mark(getS(t.mark));if($('panel').open&&$('panelTitle').textContent.startsWith('打卡'))$('panelTitle').textContent='打卡清单 · '+done.size+' / '+stops.length}
+ else if('mark'in t){mark(getS(t.mark));if($('panel').open&&$('panelTitle').textContent.startsWith('打卡'))$('panelTitle').textContent='打卡清单 · '+currentDone()+' / '+stops.length}
  else if('locate'in t)locate(getS(t.locate))
  else if('jump'in t){if($('viewer').open)$('viewer').close();jump(getS(t.jump))}
  else if('photo'in t&&$('viewer').open){zoom=zoom===t.photo?null:t.photo;applyZoom()}
@@ -1820,20 +2287,21 @@ sections.push([['地下街',1],['西口',5],['北口',8],['银座街',10],['小�
 function areas(){
  const el=$('areas')
  el.hidden=false
- el.innerHTML='<option value="">放大分区</option>'+sections[day].map(([title,n])=>'<option value="'+n+'">'+title+'</option>').join('')
+ el.innerHTML='<option value="">放大分区</option>'+(shortPlan?[[['东京站',3],['丸之内',7]],[['樱花坂',1],['八公广场',2],['中心街',3],['道玄坂',7],['西班牙坂',8]],[['东口',1],['西口',5],['MUZA',7],['银座街',12],['电影街',15],['灯墙',19]]][day]:sections[day]).map(([title,n])=>'<option value="'+n+'">'+title+'</option>').join('')
 }
 $('areas').onchange=e=>{
  let n=+e.target.value
  e.target.value=''
  if(!n)return
  allView=false;whole=false;active=days[day].stops[n-1];fit()
- if(day===2&&n===3)map.setView([35.6595,139.6991],16,{animate:false})
+ if(originalDay()===2&&n===3)map.setView([35.6595,139.6991],16,{animate:false})
  else if(day===3&&n===3)map.setView([35.626,139.742],15,{animate:false})
  else if(day===3&&n===5)map.setView([35.5774,139.7413],15,{animate:false})
  else if(day===3&&n===9)map.setView([35.5454,139.7619],15,{animate:false})
- else map.setView(active.geo,[17,15,17,15,17,16,15,15][day],{animate:false})
+ else map.setView(active.geo,[17,15,17,15,17,16,15,15][originalDay()],{animate:false})
  showInfo();drawPins()
 }
+initBoard()
 openDay(0,false)
 initStreet()
 
@@ -1906,7 +2374,7 @@ document.addEventListener('click',async ev=>{
  if(!el)return
  const url=new URL(location.href)
  if(!/^https?:$/.test(url.protocol)){el.textContent='请在网站上复制链接';return}
- url.search='';url.hash='shot-'+el.dataset.share
+ url.search=shortPlan?'?plan=3':'';url.hash='shot-'+el.dataset.share
  try{
    await navigator.clipboard.writeText(url.href)
    el.textContent='链接已复制 ✓'
