@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1a1b29">
-<meta name="description" content="《哭泣少女乐队》8 日全线与 3 日精华，东京站、涩谷、川崎逐段交通。东京、川崎、横滨三城地图，96 个停靠时段与 611 帧动画实景对比。"><meta name="referrer" content="no-referrer"><meta property="og:type" content="website"><meta property="og:title" content="哭泣少女乐队 · 三城巡礼"><meta property="og:description" content="从东京车窗到川崎灯墙，跟着 611 个镜头走近动画里的街道。"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23db315a%27/%3E%3Cpath fill=%27none%27 stroke=%27white%27 stroke-width=%272.5%27 d=%27M3 17h5l3-7 5 13 5-15 3 9h5%27/%3E%3C/svg%3E"><title>哭泣少女乐队｜东京・川崎・横滨｜8 日全线与 3 日精华</title>
+<meta name="description" content="《哭泣少女乐队》8 日全线与 3 日精华，东京站、涩谷、川崎逐段交通。东京、川崎、横滨三城地图，96 个停靠时段与 611 帧动画实景对比。"><meta name="referrer" content="no-referrer"><meta property="og:type" content="website"><meta property="og:title" content="哭泣少女乐队 · 三城巡礼"><meta property="og:description" content="从东京站到川崎灯墙，羽田、关西两条抵达路线，配有动画与实景对照。"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23db315a%27/%3E%3Cpath fill=%27none%27 stroke=%27white%27 stroke-width=%272.5%27 d=%27M3 17h5l3-7 5 13 5-15 3 9h5%27/%3E%3C/svg%3E"><title>哭泣少女乐队｜东京・川崎・横滨｜8 日全线与 3 日精华</title>
 <style>/* required styles */
 
 .leaflet-pane,
@@ -1212,6 +1212,89 @@ body:not(.firstDay) #kGo{display:none}
 #stayBreakdown span{padding-inline:2px}
 }
 @media(max-width:345px){#stay>summary .lineRoute{font-size:11px}.stayName strong{font-size:11px}.stayName small{font-size:9px}}
+
+#airportChoice,.ports,.portText,.portText b,.hCostTop,.hAmounts,.hHome{display:flex;align-items:center}
+#airportChoice{margin-top:14px;gap:10px 16px;border-radius:14px 14px 0 0;background:#fff;border:1px solid var(--line);padding:11px 20px;justify-content:space-between}
+#airportChoice+#transfer{border-radius:0 0 14px 14px;border-top:0;margin-top:0}
+.portText{gap:16px;color:#626674;font-size:13px}
+.portText b{color:var(--ink);gap:8px;font-size:14px;white-space:nowrap}
+.portText i{color:var(--red);font-size:17px}
+.ports{gap:7px;flex-shrink:0}
+.ports button{font-size:14px;font-weight:650;color:#565769;white-space:nowrap;padding:8px 14px;border:1px solid #dedfe3;border-radius:9px;background:#fff}
+.ports button[aria-pressed=true]{color:#a82048;background:#fff2f5;border-color:#ed91a8}
+.ports button:hover{border-color:#d92d54}
+.ports button span{font-size:11px;letter-spacing:.04em;font-family:Arial}
+#transfer [hidden]{display:none!important}
+#transfer .rTitle i{display:none}
+.viaHnd #transfer{--kBlue:#1266a0;--kOrange:#b54d13}
+.viaHnd #transfer .rLine b{font-family:inherit;letter-spacing:0}
+#hNotice{width:100%}
+.hJourney{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.hJourney section{padding:23px 21px 15px}
+.hJourney section+section{border-left:1px solid var(--line)}
+.hJourney .kHead{margin-bottom:10px}
+.hJourney section:nth-child(2) .kHead b{color:#b74d0b;background:#fff1e1}
+.hJourney .hPaper .kHead b{color:#b92c50;background:#ffe6ed}
+.hJourney section>strong{display:block;color:#1d6694;font-size:13px}
+.hJourney section:nth-child(2)>strong{color:#ac470e}
+.hJourney .hPaper>strong{color:#ab1f4a}
+.hJourney p,.hHome p,#hCosts p{margin-top:7px}
+.hMan,#hAsk,#hClose{color:#a22547;font-weight:650}
+.hMan{text-decoration:underline}
+#hAsk,#hClose{font-size:13px;min-height:38px}
+#hClose{margin-left:auto}
+#hClose i{transform:rotate(180deg)}
+.hHome,.hCostTop{justify-content:space-between;gap:14px}
+.hHome,#hCosts{padding:19px 22px;border-bottom:1px solid var(--line)}
+.hHome a{flex:none}
+.hHome b,#hCosts b{font-size:16px;color:var(--ink)}
+#hCosts{background:#f7f8fa}
+#hCosts p{font-size:13px;color:#5b606f}
+#hCosts .hCostTop p{margin:1px 0}
+#hTotal{font-size:22px;font-weight:750;color:#a62346;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hAmounts{gap:12px;margin:11px 0}
+.hAmounts label{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600}
+.hAmounts input{width:106px;background:white;border:1px solid #d5d8df;border-radius:8px;color:var(--ink);padding:6px 9px;font-size:15px}
+@media(max-width:910px){
+ .hJourney{grid-template-columns:1fr}
+ .hJourney section{padding:17px 18px 12px}
+ .hJourney section+section{border-left:none;border-top:1px solid var(--line)}
+ .hHome,#hCosts{padding:17px 18px}
+ .portText{gap:4px;align-items:flex-start;flex-direction:column;font-size:12px}
+ #airportChoice{padding:12px 17px}
+}
+@media(max-width:670px){
+ #airportChoice{margin-top:10px;padding:11px 13px;gap:8px;display:grid;grid-template-columns:auto 1fr}
+ .portText{display:contents}
+ .portText b{font-size:13px}
+ .portText i{font-size:14px}
+ .ports{gap:5px;justify-self:end}
+ .ports button{padding:8px 10px;font-size:13px;gap:4px}
+ .ports button span{font-size:10px}
+ #routeChoiceInfo{display:none}
+ .hHome,.hCostTop{flex-wrap:wrap;gap:5px}
+ .hHome a{min-height:32px;display:flex;align-items:center}
+ .hAmounts{gap:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .hAmounts label{display:grid;gap:5px;font-size:12px}
+ .hAmounts input{width:100%;min-width:0;font-size:16px}
+ #hBody .kInputs{display:flex;gap:12px}
+ #hBody .kEst{display:grid;gap:3px}
+ #hBody .kEst output{min-height:42px;font-size:16px}
+ #hBody .kInputs input{width:113px}
+ #hBody .kSet{gap:8px;justify-content:space-between}
+ .hJourney section,.hHome,#hCosts{padding:14px 15px 10px}
+ #hCosts p,.hHome p{font-size:13px}
+ #hClose{display:flex}
+}
+@media(max-width:384px){
+ #airportChoice{padding:10px;gap:4px}
+ .ports button{padding:8px 7px;font-size:12px}
+ #hBody .kInputs{gap:8px}
+ #hBody .kInputs input{width:99px}
+ #hBody .kEst output{font-size:14px}
+}
+@media(max-width:349px){.ports button span{display:none}.ports button{padding:8px 10px}}
+@media print{#airportChoice{display:none!important}}
 .photoFail{background:linear-gradient(115deg,#452936,#662839);cursor:pointer}.photo:has(.photoFail):after{content:"图片加载失败，点此重试";color:white;position:absolute;inset:40% 0 auto 0;pointer-events:none;font-size:12px}.photo img[data-picture]{background:#272b3a}.thumbs img[data-picture],.result img[data-picture]{background:#e7e7ed}#copySpot{color:var(--red);font-weight:700;min-height:30px;font-size:13px}.viewSource{gap:6px 12px;flex-wrap:wrap}</style></head>
 <body>
 <header class="mast wrap" id="top">
@@ -1234,6 +1317,14 @@ body:not(.firstDay) #kGo{display:none}
  </div>
 </section>
 
+<div id="airportChoice">
+ <div class="portText"><b><i data-i="plane"></i>抵达机场</b><span id="routeChoiceInfo"></span></div>
+ <div class="ports" role="group" aria-label="选择抵达机场">
+  <button id="hndRoute" type="button" aria-pressed="false">东京羽田 <span>HND</span></button>
+  <button id="kixRoute" type="button" aria-pressed="true">大阪关西 <span>KIX</span></button>
+ </div>
+</div>
+
 <details id="transfer" class="transfer">
 <summary aria-label="关西机场到东京站，展开乘车和换乘指南">
 <span class="rTop"><span class="rTitle"><i data-i="plane"></i>上海到东京 <small>只换一次火车</small></span><span class="rClick"><span class="kClosed">乘车步骤</span><span class="kOpen">收起指南</span><i data-i="down"></i></span></span>
@@ -1244,7 +1335,7 @@ body:not(.firstDay) #kGo{display:none}
 <span class="rLine orange"><b>NOZOMI</b><small>约 2 小时 30 分</small></span>
 <span class="rStop">东京站<small>東京</small></span>
 </span></summary>
-<div class="kBody">
+<div class="kBody" id="kBody">
 <div class="kTimes">
 <div><b>落地后，几点能到东京？</b><p>以下均为日本时间，比上海快 1 小时。请填机票上的当地落地时间。</p></div>
 <div class="kInputs"><label>关西落地<input type="time" step="60" id="kLanding" value="10:00"></label>
@@ -1297,6 +1388,49 @@ body:not(.firstDay) #kGo{display:none}
 </div>
 <div class="kSource">现场图与列车图来自 <a href="https://www.westjr.co.jp/travel-information/sc/train-usage-guide/howto/guide/">JR 西日本</a>。图中箭头只对应拍摄位置。另见 <a href="https://eki.jr-odekake.net/premises?id=0610155">新大阪站台一览</a>、<a href="https://travel.jr-central.co.jp/plan/tokushu/shinkansen/ride/">新干线纸票图解</a>。<button id="kClose">收起指南 <i data-i="down"></i></button></div>
 </div>
+<div class="kBody" id="hBody" hidden>
+ <div class="kTimes">
+  <div><b>几点到东京站？</b><p>输入羽田落地时间，按日本当地时间计算。</p></div>
+  <div class="kInputs">
+   <label>羽田落地<input type="time" step="60" id="hLanding" value="14:00" required></label>
+   <div class="kEst"><small>预计抵达东京站</small><output id="hEstimate" aria-live="polite"></output></div>
+  </div>
+  <p id="hNotice"></p>
+ </div>
+ <div class="hJourney">
+  <section><div class="kHead"><b>01</b><h3>羽田机场 → 品川</h3></div>
+   <strong>京急线 · 约 15–25 分钟</strong>
+   <p>上海直飞羽田。出关取行李后跟「京急線 / Keikyu Line」，在 T3 找「羽田空港第3ターミナル」，T2 到地下的「第1・第2ターミナル」。</p>
+   <p>看发车屏，选停靠「品川」的列车，往横滨方向的车不要上。可以刷 Suica 或 PASMO，T3 到品川约 327 日元。</p>
+   <div class="kRefs"><a href="https://tokyo-haneda.com/access/train/index.html">机场乘车图 ↗</a><a href="https://www.keikyu.co.jp/ride/kakueki/KK16.html">京急 T3 ↗</a></div>
+  </section>
+  <section><div class="kHead"><b>02</b><h3>品川 → 东京站</h3></div>
+   <strong>JR 东海道线普通车 · 约 8–12 分钟</strong>
+   <p>预留 8–12 分钟，按「JR線のりかえ」换乘。用 IC 卡就全程用同一张卡。跟橙色「東海道線」，确认列车途经「東京」，往新桥、东京方向坐。</p>
+   <p>经新桥，到东京站下车。选普通车厢，品川到东京约 209 日元。站内先沿蓝色「東海道・山陽新幹線」标志走，找南换乘口。</p>
+   <div class="kRefs"><a href="https://www.jreast.co.jp/estation/stations/788.html">品川站内图 ↗</a><a href="https://www.jreast.co.jp/estation/stations/1039.html">东京站内图 ↗</a></div>
+  </section>
+  <section class="hPaper"><div class="kHead"><b>03</b><h3>买入场券，去 18・19 番线</h3></div>
+   <strong>成人 160 日元 · 出票起 2 小时</strong>
+   <p>在「南のりかえ口」旁找售票机或人工窗口，出示来程的 IC 卡或车票，结清车费后买纸质「入場券」。若已出站，从八重洲侧东海道新干线入口买票。</p>
+   <p>先拍站台、车头和电子屏。入场券只能进站，不能登车。拍完经南换乘口回在来线区，取回纸票，沿南通路至丸之内南口出站。</p>
+   <div class="kRefs"><a href="https://railway.jr-central.co.jp/ticket-rule/rule45.html">JR 入场规定 ↗</a><button id="hAsk">给站员看日语 <i data-i="arrow"></i></button></div>
+  </section>
+ </div>
+ <div class="kConnect">
+  <div><h3>从站台接上第 1 天</h3><p>填东京站下车时间，另留 15 分钟买入场券、找站台。大箱子先寄存，时间往后调。出站拍完广场，再单独刷卡回川崎。</p></div>
+  <div class="kSet"><label>抵达东京站<input type="time" step="60" id="hTokyoTime" required value="16:00"></label><button id="hApply" class="primary">更新第 1 天<i data-i="arrow"></i></button></div>
+ </div>
+ <div class="hHome"><div><b>返程 · 川崎 → 羽田机场 → 上海</b><p>JR 川崎站东口步行约 5–10 分钟到京急川崎。坐羽田空港方向直达车，或在京急蒲田换乘。到 T3 约 278 日元，含步行和候车预留 35–55 分钟，值机、安检另计。按回程机票确认航站楼。</p></div><a href="https://www.keikyu.co.jp/ride/kakueki/KK20.html">京急川崎站 ↗</a></div>
+ <div id="hCosts">
+  <div class="hCostTop"><div><b>一个人 · 3 天 2 晚</b><p>羽田往返，川崎网咖两晚，价格以人民币估算。</p></div><output id="hTotal" aria-live="polite"></output></div>
+  <div class="hAmounts"><label>往返机票<input id="hFlight" type="number" min="0" max="99999" step="1" inputmode="numeric" value="2500"></label><label>签证<input id="hVisa" type="number" min="0" max="99999" step="1" inputmode="numeric" value="900"></label><label>两晚住宿<input id="hRoom" type="number" min="0" max="99999" step="1" inputmode="numeric" value="247"></label></div>
+  <p>另计机场去程 22 元、入场券 7 元、川崎往返涩谷等市内交通 45 元、去羽田 12 元、餐饮 360 元、流量与寄存 100 元。住宿示例按 Manboo Plus 一晚平日加一晚周末，均含淋浴。</p>
+  <p>按 100 日元约 4.12 元换算。可改填实际报价。第三晚和购物未计入。</p>
+ </div>
+ <div class="kSource"><span>交通费按羽田 T3、成人 IC 卡估算。车程和站台可能调整，请核对当天发车屏。</span><button id="hClose">收起指南<i data-i="down"></i></button></div>
+</div>
+
 </details>
 <template id="kJapanese"><div class="kDialog">
 <h3>两段都还没买</h3>
@@ -1336,8 +1470,8 @@ body:not(.firstDay) #kGo{display:none}
    </div>
   </div>
   <div class="stayTips"><b>第一次在日本网咖过夜</b>
-   <p>先带护照原件和能证明现住址的证件到店，确认能否用境外手机号、是否有平躺包间，再安排晚上的拍摄。夜包从入店计时，21:30 入店可用到次日 09:30。退包后行李另找寄存处，白天拍照别带着大箱子。</p>
-   <details><summary>给店员看这段日语<i data-i="down"></i></summary><p lang="ja">今夜、1人用の鍵付きフラット個室は空いていますか？ 日本の電話番号がなくても、パスポートと現住所が分かる書類で利用できますか？ 12時間のナイトパックとシャワーで合計いくらですか？</p><p>今晚有能上锁的单人平躺包间吗？没有日本手机号，能用护照和住址证明吗？12 小时夜包加淋浴共多少钱？</p></details>
+   <p>带护照原件。<a class="hMan" href="https://www.manboo.co.jp/guide.html">Manboo 可按非会员价使用 ↗</a>。快活 CLUB 须入会，只有护照时先向店员确认证件与住址要求。先问平躺包间还有没有空位，再安排夜拍。夜包从入店计时，21:30 入店可用到次日 09:30。退包后行李另找寄存处，白天拍照别带着大箱子。</p>
+   <details><summary>给店员看这段日语<i data-i="down"></i></summary><p lang="ja">今夜、1人用の鍵付きフラット個室は空いていますか？ 中国からの旅行者です。日本の住所や電話番号がなく、パスポートしか持っていませんが、利用できますか？ 12時間のナイトパックとシャワーで合計いくらですか？</p><p>今晚有能上锁的单人平躺包间吗？我是中国游客，没有日本住址和手机号，只带了护照，可以使用吗？12 小时夜包加淋浴共多少钱？</p></details>
   </div>
   <div class="stayFoot"><p class="staySmall">2026 年 12 月 30 日查价。酒店取 JTB 单晚日历价，房型、早餐和取消条件可能不同。网咖按门店价，周五及节假日前夜 18:00 起、周六日和节假日按周末计，特殊日期可能另计。<a href="https://www.chinamoney.com.cn/chinese/ccprnoticecontent/index.html?searchDate=2026-12-29" target="_blank" rel="noopener noreferrer">12 月 29 日参考汇率</a>每 100 日元约 4.12 元。</p><button id="stayBack" type="button">返回比价<i data-i="arrow"></i></button><button id="stayClose" type="button">收起住宿<i data-i="down"></i></button></div>
  </div>
@@ -1563,10 +1697,48 @@ const special3={
 }
 for(const s of onlyThree[2].stops)Object.assign(s,special3[s.key]||{})
 const shortKeys=new Set(onlyThree.flatMap(d=>d.stops.map(s=>s.key)))
-let shortPlan=new URL(location.href).searchParams.get('plan')==='3'
+const routeParams=new URL(location.href).searchParams
+let shortPlan=routeParams.get('plan')==='3'
 const fromShot=/^#shot-(\d+)$/.exec(location.hash)
 if(fromShot&&!onlyThree.some(d=>d.stops.some(s=>s.ids.includes(+fromShot[1]))))shortPlan=false
-if(shortPlan)days.splice(0,days.length,...onlyThree)
+let chosenAirport=['hnd','kix'].includes(routeParams.get('via'))?routeParams.get('via'):''
+if(fromShot&&keys8.get('0-0').ids.includes(+fromShot[1])&&!chosenAirport)chosenAirport='kix'
+let haneda=chosenAirport?chosenAirport==='hnd':shortPlan
+const arrivingAtTokyo=()=>haneda?'羽田机场':'关西机场'
+const stationEnd=()=>haneda?7:8
+const stopIndex=s=>keys8.get(s.key).n
+const hLegs=[
+ ['羽田机场','品川','15–25','京急机场线 · 品川方向','入境、取行李和候车先留 60–100 分钟。从航站楼找「京急線」，看屏幕选停靠品川的车。T3 到品川刷 IC 卡约 327 日元。'],
+ ['品川','东京站','8–12','JR 东海道线 · 普通车','转 JR 预留 8–12 分钟。沿橙色「東海道線」标志，确认经新桥到东京，进普通车厢。刷同一张 IC 卡，约 209 日元。']
+]
+const hHomeLeg=['JR 川崎站','羽田机场','35–55','步行 ＋ 京急机场线','JR 东口步行约 5–10 分钟到京急川崎。选羽田空港方向直达车，或在京急蒲田换车。T3 约 278 日元。按机票确认航站楼，国际航班另留值机、安检时间。']
+function lastFlightDay(){return haneda&&day===days.length-1}
+function routeDays(){
+ const source=shortPlan?onlyThree:eight
+ if(!haneda)return source
+ const first={...source[0],sub:shortPlan?'入场券 · 站台 · 丸之内':'东京站台 · 丸之内 · 川崎东口',
+  headline:'从 18 番线开始，走到丸之内北口',
+  info:'羽田落地，经品川换 JR 东海道线普通车。到东京站先买 160 日元的纸质入场券，预留 15 分钟到站台。闸内先拍，丸之内南口出站。'+(shortPlan?'拍完广场和北口去川崎住宿。':'再去川崎东口拍初遇。'),
+  stops:source[0].stops.filter(s=>s.key!=='0-0').map((s,i)=>({...s,n:i+1}))}
+ Object.assign(first.stops[0],{method:'买入场券 ＋ 步行',mins:'10–15',transit:false,
+  travel:'东京站下车，沿「東海道・山陽新幹線」去南换乘口。先结清 JR 车费，再买纸质「入場券」，过闸上 2 楼找 18・19 番线。',
+  note:'入场券成人 160 日元，从出票起 2 小时。只在站台开放区域拍摄，不登车。遇管制听从站员指引。',
+  official:['入场券说明','https://railway.jr-central.co.jp/ticket-rule/rule45.html']})
+ Object.assign(first.stops[1],{travel:'跟「在来線のりかえ」回南换乘口，过闸取回入场券。留在 JR 闸内，沿南通路去丸之内南口。',note:'原画的售票处靠近中央换乘口。拍完沿南通路继续，先别从八重洲口出站。'})
+ const result=[first,...source.slice(1)]
+ const last=result.length-1
+ result[last]={...result[last],finish:source[last].finish+' 返沪从京急川崎去羽田，含步行和候车留 35–55 分钟。若当天飞，按航班提前收工，另留值机和安检时间。'}
+ return result
+}
+days.splice(0,days.length,...routeDays())
+function tripQuery(){
+ const params=new URLSearchParams()
+ if(shortPlan)params.set('plan','3')
+ params.set('via',haneda?'hnd':'kix')
+ return '?'+params
+}
+
+
 const originalDay=()=>shortPlan?[0,2,4][day]:day
 const currentDone=()=>stops.filter(s=>done.has(s.key)).length
 const currentFav=()=>stops.reduce((n,s)=>n+s.ids.filter(i=>fav.has(i)).length,0)
@@ -1578,8 +1750,8 @@ let prefs={};try{prefs=JSON.parse(localStorage.getItem('gbcThreePages_v1'))||{}}
 let done=new Set((Array.isArray(prefs.done)?prefs.done:[]).filter(k=>keys8.has(k))),arrival=/^\d\d:\d\d$/.test(prefs.arrival)?prefs.arrival:'16:00',delay=[0,60,120,150].includes(prefs.delay)?prefs.delay:0
 let whole=false,day=0,active=days[0].stops[0],compact=false,allView=false,large=false,observer=null,focused=0
 let fav=new Set((Array.isArray(prefs.fav)?prefs.fav:[]).filter(id=>shots[id]))
-function save(){try{localStorage.setItem('gbcThreePages_v1',JSON.stringify({done:[...done],fav:[...fav],arrival,delay,kTerminal:$('kTerminal').value,kLanding:$('kLanding').value}));return true}catch{return false}}
-function timing(s){const offset=s.d===0?(s.n>=10?Math.max(0,mm(arrival)-960):mm(arrival)-960):s.night?delay:0;return hh(mm(s.time)+offset)+' – '+hh(mm(s.end)+offset)}
+function save(){try{localStorage.setItem('gbcThreePages_v1',JSON.stringify({done:[...done],fav:[...fav],arrival:haneda?byAir.kix:arrival,hArrival:haneda?arrival:byAir.hnd,hLanding:$('hLanding').value,delay,kTerminal:$('kTerminal').value,kLanding:$('kLanding').value}));return true}catch{return false}}
+function timing(s){const offset=s.d===0?(stopIndex(s)>=10?Math.max(0,mm(arrival)-960+(haneda?15:0)):mm(arrival)-960+(haneda?15:0)):s.night?delay:0;return hh(mm(s.time)+offset)+' – '+hh(mm(s.end)+offset)}
 function markText(s){return done.has(s.key)?icon('check')+(s.watch?'已看':'已拍'):icon('circle')+'打卡'}
 function status(){
  $('total').textContent=currentDone()+' / '+stops.length
@@ -1710,7 +1882,9 @@ function homeTrip(){
  return [from,'JR 川崎站',mins,method,note]
 }
 function sourceTags(){
+ if(haneda&&day===0)return a('https://www.keikyu.co.jp/ride/kakueki/KK16.html','京急羽田 T3 ↗')+a('https://www.jreast.co.jp/estation/stations/788.html','JR 品川 ↗')+a('https://railway.jr-central.co.jp/ticket-rule/rule45.html','JR 入场券 ↗')+a('https://railway.jr-central.co.jp/station-guide/shinkansen/tokyo/map.html','站台图 ↗')
  const set=shortPlan?[['west','central','tokyo'],['kawa','shin','shibu'],['sta','kawa']]:[['west','central','tokyo'],['seibu','toei','sub'],['kawa','shin','shibu','keio'],['rinkai','kk'],['sta','kawa'],['kawa'],['kk','daishi','rgo','rback'],['kbus','coast']]
+ if(lastFlightDay())set[day].push("kk")
  return set[day].map(k=>a(railSources[k][1],railSources[k][0]+' ↗')).join('')
 }
 // Endpoints of contiguous transfer groups, numbered in the selected schedule.
@@ -1730,9 +1904,12 @@ const groups3=[
  [[3,'丸福咖啡','步行 · 经大钟、地下街'],[5,'LAZONA','步行 · 经东口灯墙'],[7,'MUZA 广场','步行 · 经琴行旧址'],[9,'MUZA 空桥','步行 · 经吉野家'],[12,'银座街','步行 · 经京急川崎'],[15,'喷泉广场','步行 · 经小川町'],[18,'登利亭','步行 · 经 CLUB CITTA’'],[19,'初遇灯墙'],[20,'仲见世通']]
 ]
 function mainLegs(){
- const legs=day===0?airportLegs.map((r,i)=>[...r,'airport'+i]):[]
- let from=day===0?'东京站':'JR 川崎站',pos=day===0?1:0
- for(const [end,to,method] of (shortPlan?groups3:groups8)[day]){
+ const legs=day===0?(haneda?hLegs:airportLegs).map((r,i)=>[...r,'airport'+i]):[]
+ let from=day===0?'东京站':'JR 川崎站',pos=day===0&&!haneda?1:0
+ const chunks=haneda&&day===0?
+  [[1,'18・19 番线','买入场券 ＋ 上站台'],[5,'丸之内南口','南换乘口 · 南通路'],[7,'丸之内北口','沿红砖站舍步行'],...(shortPlan?[]:[[8,'川崎站'],[11,'仲见世通','步行 · 经地下街、灯墙']])]:
+  (shortPlan?groups3:groups8)[day]
+ for(const [end,to,method] of chunks){
    const seq=days[day].stops.slice(pos,end)
    const total=[0,0]
    for(const stop of seq)stop.mins.split('–').forEach((v,i)=>total[i]+=Number(v))
@@ -1741,6 +1918,7 @@ function mainLegs(){
  }
  const back=homeTrip();back[0]=from
  legs.push([...back,'back'])
+ if(lastFlightDay())legs.push([...hHomeLeg,'returnflight'])
  return legs
 }
 
@@ -1752,33 +1930,33 @@ function intervalBreak(s){
  if(shortPlan&&s.key==='4-15')return '<div class="interlude"><b>晚餐和灯墙</b>如果晚饭还没吃，可等拍完再去。当天重点是灯墙夜景，赶车时可以省略仲见世通。</div>'
  return ''
 }
-function dayLegFrom(s){return s.n>1?days[day].stops[s.n-2].short:day===0?'新大阪':'JR 川崎站'}
+function dayLegFrom(s){return s.n>1?days[day].stops[s.n-2].short:day===0?(haneda?'东京站':'新大阪'):'JR 川崎站'}
 function transportLine(s){
  const s0=s.n===1&&day===0
- const entry=s0?'新大阪 → 东京站':dayLegFrom(s)+' → '+s.short
+ const entry=s0&&!haneda?'新大阪 → 东京站':dayLegFrom(s)+' → '+s.short
  return `<button data-steps="${s.key}" class="legTitle">${icon('go')}<span>${esc(entry)} · ${esc(s.method)} · ${minutes(s.mins)}</span>${icon('next')}</button>`
 }
 function journeyPanel(anchor){
  const d=days[day]
  const draw=(key,from,to,m,type,note,when,action='')=>`<section class="legDetail" id="ride-${key}"><div class="legTop"><strong>${esc(from)} → ${esc(to)}</strong><time>${minutes(m)}</time></div><div class="legSub">${esc(type)}<em>${esc(when)}</em></div><p>${esc(note)}</p>${action}</section>`
- const airport=day===0?airportLegs.map(([from,to,m,type,note],i)=>draw('airport'+i,from,to,m,type,note,'车上用时',i?'':'<button data-airport>乘车图解和日文购票卡 ↗</button>')).join(''):''
+ const airport=day===0?(haneda?hLegs:airportLegs).map(([from,to,m,type,note],i)=>draw('airport'+i,from,to,m,type,note,'车上用时',i?'':'<button data-airport>乘车图解和日文购票卡 ↗</button>')).join(''):''
  const rows=d.stops.map((s,i)=>{
-   if(day===0&&!i)return `<div class="railPause" id="ride-0-0"><b>${timeOne(s)}　拍车窗与座位</b><button data-jump="0-0">看第 01 站 ↗</button></div>`
+   if(day===0&&!i&&!haneda)return `<div class="railPause" id="ride-0-0"><b>${timeOne(s)}　拍车窗与座位</b><button data-jump="0-0">看第 01 站 ↗</button></div>`
    const prev=d.stops[i-1],first=!i
    let when=first?'首站 '+timeOne(s):'到 '+timeOne(s)+' 开拍'
    const target=`<div class="toStop"><button data-jump="${s.key}">看第 ${pad(s.n)} 站 ${icon('arrow')}</button>${routeDirections(prev,s)}</div>`
    return draw(s.key,dayLegFrom(s),s.short,s.mins,s.method,s.travel,when,target)+intervalBreak(s)
  }).join('')
  const [from,to,m,type,note]=homeTrip()
- const end=draw('back',from,to,m,type,note,timeLast(d.stops.at(-1))+' 收工后')
- panel('D'+(day+1)+' · '+d.title+'逐站交通',`<div class="railDetails"><div class="railIntro">起点按 JR 川崎站计算，首日从关西机场出发。除单列的车程外，用时含步行、候车和换乘，不含吃饭和拍照。时间均为日本当地估算，请按实际班次调整。<div class="railSources">${sourceTags()}</div></div>${airport+rows+end}</div>`)
+ const end=draw('back',from,to,m,type,note,timeLast(d.stops.at(-1))+' 收工后')+(lastFlightDay()?draw('returnflight',...hHomeLeg,'按航班时间提前出发'):'')
+ panel('D'+(day+1)+' · '+d.title+'逐站交通',`<div class="railDetails"><div class="railIntro">起点按 JR 川崎站计算，首日从${arrivingAtTokyo()}出发。除单列的车程外，用时含步行、候车和换乘，不含吃饭和拍照。时间均为日本当地估算，请按实际班次调整。<div class="railSources">${sourceTags()}</div></div>${airport+rows+end}</div>`)
  const focusKeys=anchor?anchor.split(','):[];anchor=focusKeys[0];if(anchor&&$('ride-'+anchor)){
   const row=$('ride-'+anchor)
   focusKeys.forEach(k=>$('ride-'+k)?.classList.add('rideFocus'));$('panel').scrollTop+=row.getBoundingClientRect().top-$('contents').getBoundingClientRect().top
  }
 }
 function routeDirections(prev,s){
- if(s.noNav||s.d===0&&s.n<=6||s.station||prev?.noNav||prev?.station)return ''
+ if(s.noNav||s.d===0&&stopIndex(s)<=6||s.station||prev?.noNav||prev?.station)return ''
  const place=p=>p.nav||p.geo.join(',')
  const url='https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(prev?place(prev):'JR川崎駅 神奈川県')+'&destination='+encodeURIComponent(place(s))+'&travelmode='+(s.transit?'transit':'walking')
  return a(url,'Google 路线 ↗')
@@ -1802,8 +1980,9 @@ const ink3=[
  ['M300 292H188L150 330H76 M300 292H430L468 330',[[300,292,'川崎站',0,38],[76,330,'西口 · MUZA',18,-19],[468,330,'东口 · 灯墙',-7,30]],[300,292]]
 ]
 function routeSketch(){
- const paths=shortPlan?ink3:ink8
- const tags=shortPlan?[[146,84,'HARUKA'],[318,84,'Nozomi'],[146,210,'山手线'],[191,244,'东海道线'],[430,245,'东海道线'],[98,129,'樱花坂 · 八公'],[308,155,'换乘'],[91,358,'LAZONA'],[492,307,'仲见世通']]:[[102,24,'HARUKA'],[276,24,'NOZOMI'],[450,112,'东海道线'],[130,367,'港未来'],[476,212,'东京湾']]
+ let paths=shortPlan?ink3:ink8
+ let tags=shortPlan?[[146,84,'HARUKA'],[318,84,'Nozomi'],[146,210,'山手线'],[191,244,'东海道线'],[430,245,'东海道线'],[98,129,'樱花坂 · 八公'],[308,155,'换乘'],[91,358,'LAZONA'],[492,307,'仲见世通']]:[[102,24,'HARUKA'],[276,24,'NOZOMI'],[450,112,'东海道线'],[130,367,'港未来'],[476,212,'东京湾']]
+ if(haneda)[paths,tags]=directSketch(paths,tags)
  const links=paths.map(([line],i)=>`<path d="${line}" stroke="white" stroke-width="13"/><path d="${line}" stroke="${days[i].color}" stroke-width="${i===day?9:6}" opacity="${i===day?1:.78}"/>`)
  const labels=paths.map(([,nodes,[x,y]],i)=>{
   let c=days[i].color
@@ -1826,36 +2005,104 @@ function drawBoard(){
  $('routeHeading').textContent='D'+(day+1)+'  '+d.title
  $('routeHours').textContent=timeOne(d.stops[0])+' – '+timeLast(d.stops.at(-1))+' 拍摄'
  $('routeMain').innerHTML=legs.map(([from,to,m,type,note,key])=>`<button class="rideRow" data-steps="${key}" aria-label="${esc(from)}到${esc(to)} · ${esc(type)} · ${minutes(m)}"><span class="littleStop"></span><span class="rideText"><strong>${esc(from)} <i>→</i> ${esc(to)}</strong><small>${esc(type)}</small></span><time>${minutes(m)}</time>${icon('next')}</button>`).join('')
- $('routeHint').textContent=day===0?'前两段为车程，新大阪换车另留 25–35 分钟。其余为途中预留，拍照时间另计。':'用时含步行、候车和换乘，不含用餐、拍照。点一段查看详细走法。'
+ $('routeHint').textContent=day===0&&haneda?'前两段为车程，品川换乘另留 8–12 分钟。东京站入场券 160 日元，出票后 2 小时内出站。':lastFlightDay()?'回上海请预留值机、安检时间。若当天飞，按航班提前结束拍摄。':day===0?'前两段为车程，新大阪换车另留 25–35 分钟。其余为途中预留，拍照时间另计。':'用时含步行、候车和换乘，不含用餐、拍照。点一段查看详细走法。'
  $('boardShot').innerHTML='拍摄行程 '+icon('arrow')
  $('boardCount').textContent='逐站交通 · '+d.stops.length+' 站'
- $('routeGrid').innerHTML=days.map((item,i)=>`<button data-day="${i}" style="--c:${item.color}"><b>D${pad(i+1)}</b><strong>${esc(item.title)}</strong><time>${timeOne(item.stops[0])} – ${timeLast(item.stops.at(-1))}</time><span>${shortPlan?['新干线 → 东京站 → 丸之内','樱花坂 → 八公 → 道玄坂 → 西班牙坂','大钟 → LAZONA → MUZA → 电影街 → 灯墙'][i]:overviews[i]}</span></button>`).join('')
+ $('routeGrid').innerHTML=days.map((item,i)=>`<button data-day="${i}" style="--c:${item.color}"><b>D${pad(i+1)}</b><strong>${esc(item.title)}</strong><time>${timeOne(item.stops[0])} – ${timeLast(item.stops.at(-1))}</time><span>${haneda&&i===0?(shortPlan?'羽田 → 品川 → 东京站 → 丸之内':'羽田 → 品川 → 东京站 → 川崎'):shortPlan?['新干线 → 东京站 → 丸之内','樱花坂 → 八公 → 道玄坂 → 西班牙坂','大钟 → LAZONA → MUZA → 电影街 → 灯墙'][i]:overviews[i]}</span></button>`).join('')
 }
 function versionText(){
- nightsGuide.update()
+ nightsGuide.update();refreshAirport()
  document.body.classList.toggle('shortPlan',shortPlan)
  $('eightButton').setAttribute('aria-pressed',!shortPlan)
  $('threeButton').setAttribute('aria-pressed',shortPlan)
  $('heroArea').textContent=shortPlan?'东京站 · 涩谷 · 川崎':'东京 · 川崎 · 横滨'
  $('heroEdition').textContent=shortPlan?'三日巡礼':'三城巡礼'
- document.title='哭泣少女乐队｜'+$('heroArea').textContent+'｜'+days.length+' 日巡礼摄影路线'
+ document.title='哭泣少女乐队｜'+$('heroArea').textContent+'｜'+days.length+' 日巡礼摄影路线｜'+arrivingAtTokyo()
  $('stats').innerHTML=`<span><b>${days.length}</b> 天行程</span><span><b>${stops.length}</b> 站巡礼</span><span><b>${frameCount()}</b> 帧对照</span>`
  $('versionHint').textContent=shortPlan?'住川崎站附近 · 东京站、涩谷、川崎各拍一天':'住川崎站附近 · 前四天以东京为主，后四天走川崎和横滨'
  $('listDays').textContent=shortPlan?'三日时间表':'八日时间表'
  $('railRemark').textContent='采用日本当地时间。这里列出每天第一站和最后一站的拍摄时间，点击日期查看具体机位。'
  $('footName').textContent=shortPlan?'三日巡礼手帖':'三城巡礼手帖'
 }
-function switchTrip(useThree){
- if(useThree===shortPlan)return
- shortPlan=useThree
- days.splice(0,days.length,...(shortPlan?onlyThree:eight))
+const ticketJP='東海道新幹線の18・19番線で写真を撮りたいです。東京駅までの運賃を精算して、入場券を1枚買えますか？ その後、南のりかえ口を通って丸の内南口から出たいです。'
+const kixBase=q('#transfer .rTrack').innerHTML
+const kixA11y=q('#transfer>summary').getAttribute('aria-label')
+const titleRail=q('#transfer .rTitle')
+const hndBase=`<span class="rStop">羽田机场<small>羽田空港</small></span><span class="rLine"><b>京急线</b><small>15–25 分</small></span><span class="rStop rChange">品川<small>换 JR</small></span><span class="rLine orange"><b>东海道线</b><small>8–12 分</small></span><span class="rStop">东京站<small>入场券 160 円</small></span>`
+const byAir={kix:arrival,hnd:/^\d\d:\d\d$/.test(prefs.hArrival)?prefs.hArrival:'16:00'}
+if(haneda)arrival=byAir.hnd
+function refreshAirport(){
+ const airport=haneda?'hnd':'kix'
+ document.body.classList.toggle('viaHnd',haneda)
+ for(const x of ['hnd','kix'])$(x+'Route').setAttribute('aria-pressed',x===airport)
+ $('hBody').hidden=!haneda;$('kBody').hidden=haneda
+ $('hCosts').hidden=!shortPlan
+ q('#transfer>summary').setAttribute('aria-label',haneda?'羽田机场到东京站，展开乘车、入场券和返程指南':kixA11y)
+ q('#transfer .rTrack').innerHTML=haneda?hndBase:kixBase
+ titleRail.querySelector('small').textContent=haneda?'品川换乘 · 普通车':'只换一次火车'
+ $('routeChoiceInfo').textContent=haneda?'东京站台开拍 · 入场券 160 日元':'新大阪换乘 · 搭新干线到东京'
+ $('kGo').innerHTML=icon('plane')+arrivingAtTokyo()+'到东京 · 看乘车步骤 '+icon('arrow')
+ $('hTokyoTime').value=byAir.hnd;$('kTokyoTime').value=byAir.kix
+}
+function switchTrip(useThree,via){
+ const next=via||chosenAirport
+ const direct=next?next==='hnd':useThree
+ if(via)chosenAirport=via
+ if(shortPlan===useThree&&direct===haneda)return
+ byAir[haneda?'hnd':'kix']=arrival
+ shortPlan=useThree;haneda=direct;arrival=byAir[haneda?'hnd':'kix']
+ days.splice(0,days.length,...routeDays())
  stops=days.flatMap(d=>d.stops)
- const url=new URL(location.href);url.hash=''
+ const url=new URL(location.href);url.hash='';url.searchParams.set('via',haneda?'hnd':'kix')
  if(shortPlan)url.searchParams.set('plan','3');else url.searchParams.delete('plan')
  try{history.replaceState(null,'',url)}catch{}
  $('outline').open=false
  versionText();openDay(0,false)
 }
+function hEstimate(use){
+ const v=$('hLanding').value
+ if(!v){$('hEstimate').textContent='请选择时间';$('hNotice').textContent='请填写机票上的当地落地时间。';return}
+ const at=mm(v),low=at+95,high=at+150
+ $('hEstimate').textContent=hh(low)+'–'+hh(high)
+ $('hNotice').textContent='入境、取行李和候车预留 60–100 分钟。乘车及品川换乘合计约 35–50 分钟。'+(high>=1320||at<300?'先核对首末班。晚到可把东京站的拍摄挪到次日。':'按落地后 2 小时预填到站时间，可按实际情况调整。')
+ if(use)$('hTokyoTime').value=hh(at+120).split(' ').at(-1)
+}
+function hCosts(){
+ const amounts=['hFlight','hVisa','hRoom'].map(id=>$(id))
+ $('hTotal').textContent=amounts.every(el=>el.value!==''&&el.validity.valid)?'约 '+amounts.reduce((sum,el)=>sum+Number(el.value),546).toLocaleString('en-US')+' 元':'请填写金额'
+}
+function initHaneda(){
+ $('hLanding').value=prefs.hLanding||'14:00'
+ $('hLanding').oninput=()=>hEstimate(true)
+ $('hLanding').onchange=()=>{hEstimate(true);save()}
+ $('hAsk').onclick=()=>panel('东京站 · 给站员看',`<div class="kDialog"><h3>买入场券</h3><p lang="ja">${ticketJP}</p><small>我想去东海道新干线 18、19 号站台拍照，能在这里结清到东京站的车费，买一张入场券吗？之后想经南换乘口，从丸之内南口出去。</small></div>`)
+ $('hClose').onclick=()=>{$('transfer').open=false;$('transfer').scrollIntoView({block:'start'})}
+ $('hApply').onclick=connectDay
+ $('hndRoute').onclick=()=>switchTrip(shortPlan,'hnd')
+ $('kixRoute').onclick=()=>switchTrip(shortPlan,'kix')
+ for(const k of ['hVisa','hRoom','hFlight'])$(k).oninput=hCosts
+ hEstimate(false);hCosts()
+}
+function directSketch(paths,tags){
+ const next=paths.slice()
+ if(shortPlan){
+  next[0]=['M62 53H138L250 165L362 53H454V180L342 292H300',[[62,53,'羽田机场',0,-17],[454,53,'东京站',0,-17],[454,144,'丸之内',-58,5]],[397,53]]
+  next[1]=['M298 292H250V165H64',[[64,165,'涩谷',0,-17],[250,165,'品川',35,10]],[157,165]]
+  tags=[[108,82,'京急线'],[265,81,'JR 东海道线'],[145,202,'山手线'],[188,249,'东海道线'],[432,247,'东海道线'],[97,123,'樱花坂 · 八公'],[305,199,'换乘'],[90,357,'LAZONA'],[492,307,'仲见世通']]
+ }else{
+  next[0]=[paths[0][0],[[45,36,'羽田机场',0,29],[155,36,'品川',0,29],[406,36,'东京站',60,6]],paths[0][2]]
+  tags=[[102,24,'京急线'],[276,24,'JR 东海道线'],...tags.slice(2)]
+ }
+ return [next,tags]
+}
+function directStationWalk(){
+ const names=['18・19 番線','南のりかえ口','南通路 · 丸の内南口方面','5・6 番線 → 丸の内南口','丸の内南口ドーム','丸の内駅前広場','丸の内北口']
+ const guide=['先看电子屏，确认开放的站台和车头位置。站在安全线内侧拍摄。','按在来线方向过闸，记得取回纸质入场券。','向西走，不上楼。拍 9・10 和 7・8 两组楼梯。','经过甜品店和 6 番线。拍好走廊后从丸之内南口出闸。','在大厅中间抬头拍穹顶，向后退收进地砖。','穿过广场拍红砖站舍，再沿站房向北。','在闸外找横须贺线箭头。之后另刷 IC 卡进站去川崎。']
+ const levels=['2F　东海道新干线站台','1F　回到 JR 在来线区','','','1F　出闸后','站外　沿广场往北','']
+ const steps=days[0].stops.slice(0,7).map((s,i)=>`${levels[i]?`<div class="zone">${levels[i]}</div>`:''}<button data-jump="${s.key}"><span class="num">${pad(s.n)}</span><span><b>${names[i]}</b><small>${guide[i]}</small></span>${icon('next')}</button>`).join('')
+ panel('东京站 · 从站台到北口',`<div class="prose walk"><p>经品川乘 JR 普通车抵达。到南换乘口旁，先结清车费，买成人 160 日元的纸质入场券。出票后两小时内出站，只在站台拍车头，不登车。</p>${steps}<blockquote lang="ja">${ticketJP}</blockquote><p>${a('https://www.jreast.co.jp/estation/stations/1039.html','JR 东日本楼层图 ↗')}　${a('https://railway.jr-central.co.jp/station-guide/shinkansen/tokyo/map.html','JR 东海楼层图 ↗')}</p></div>`)
+}
+
 function chooseFromBoard(n){
  openDay(n,false)
  if(innerWidth<=820)$('boardTravel').scrollIntoView({block:'start'})
@@ -1946,6 +2193,7 @@ const nightsGuide=(()=>{
 })()
 
 function initBoard(){
+ initHaneda()
  versionText()
  $('threeButton').onclick=()=>switchTrip(true)
  $('eightButton').onclick=()=>switchTrip(false)
@@ -1968,7 +2216,7 @@ function renderTimeline(){
  $('stationWalk').hidden=day!==0;areas();$('map').classList.toggle('stationMap',day===0);$('mini').textContent='DAY '+pad(day+1)+'  /  '+d.sub+'　·　JST'
  $('headline').textContent=d.headline
  $('description').textContent=d.info
- $('setting').innerHTML=day===0?`<label>新干线到东京 <input type="time" id="arrive" step="60" value="${arrival}"></label><div>示例时间 · 可修改</div>`:
+ $('setting').innerHTML=day===0?`<label>${haneda?"抵达东京站":"新干线到东京"} <input type="time" id="arrive" step="60" value="${arrival}"></label><div>示例时间 · 可修改</div>`:
  `<label>按日落调整 <select id="light">${[0,60,120,150].map((v,i)=>`<option value="${v}" ${delay===v?'selected':''}>${['16:30 左右','17:30 左右','18:30 左右','19:00 左右'][i]}</option>`).join('')}</select></label><div>第 2–${days.length} 天傍晚联动</div>`
  $('notice').textContent=day===0&&(mm(arrival)>=1080||mm(arrival)<360)?'先确认车站开放时间和末班车。晚到优先拍东京站闸内，川崎夜景可移至第 5 天。':day===0&&mm(arrival)<960?'较早抵达可先入住和吃晚饭。已为川崎灯墙保留入夜后的时间。':day>0&&delay?'已按日落推迟夜景 '+delay+' 分钟，白天的安排不变。多出的时间适合用餐和休息。':''
  if(shortPlan&&day===0)$('notice').textContent=mm(arrival)>=1080||mm(arrival)<360?'晚到先拍闸内，留好从东京到川崎的时间，确认末班车。':''
@@ -1977,7 +2225,7 @@ function renderTimeline(){
  $('finish').textContent=d.finish
  $('nextDay').innerHTML=day<days.length-1?'下一天 · '+days[day+1].title+icon('arrow'):'查看我的打卡'+icon('tick')
  status()
- if(day===0)$('arrive').onchange=e=>{if(!e.target.value){e.target.value=arrival;return}arrival=e.target.value.slice(0,5);$('kTokyoTime').value=arrival;save();renderTimeline();showInfo()}
+ if(day===0)$('arrive').onchange=e=>{if(!e.target.value){e.target.value=arrival;return}arrival=e.target.value.slice(0,5);byAir[haneda?'hnd':'kix']=arrival;$(haneda?'hTokyoTime':'kTokyoTime').value=arrival;save();renderTimeline();showInfo()}
  else $('light').onchange=e=>{delay=+e.target.value;save();renderTimeline();showInfo()}
 }
 function openDay(i,scroll=true){
@@ -1991,7 +2239,7 @@ function jump(s){
  active=s;whole=false;allView=false;focused=Date.now()+900
  fit();$('s'+s.key).scrollIntoView({block:'start'})
 }
-function region(s){if(shortPlan)return 0;return s.d===0?(s.n<=8?1:2):s.d===5?(s.n===1?1:2):s.d===6?(s.n===1?1:s.n<=5?2:s.n===6?3:4):s.d===7?(s.n<4?1:s.n<=7?2:3):0}
+function region(s){if(shortPlan)return 0;return s.d===0?(stopIndex(s)<=8?1:2):s.d===5?(s.n===1?1:2):s.d===6?(s.n===1?1:s.n<=5?2:s.n===6?3:4):s.d===7?(s.n<4?1:s.n<=7?2:3):0}
 function setActive(s){
  let moved=region(s)!==region(active)||whole
  whole=false
@@ -2008,7 +2256,7 @@ function clusters(){
 }
 function intoRegion(s){active=s;allView=false;whole=false;fit()}
 function stopTools(s){
- const inside=s.d===0&&s.n<=5
+ const inside=s.d===0&&stopIndex(s)<=5
  const query=inside?'東京駅 東京都':s.nav||s.geo.join(',')
  const place=a('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query),icon('pin')+(inside?'东京站地图':'Google 地图'))
  const pano=a('https://www.google.com/maps/@?api=1&map_action=pano&viewpoint='+encodeURIComponent(s.geo.join(',')),'附近街景 '+icon('link'))
@@ -2348,7 +2596,7 @@ function drawPins(){
 }
 function fit(){
  map.invalidateSize({animate:false})
- $('map').classList.toggle('stationMap',day===0&&!allView&&!whole&&active.n<=8);lines.clearLayers()
+ $('map').classList.toggle('stationMap',day===0&&!allView&&!whole&&active.n<=stationEnd());lines.clearLayers()
  const chosen=allView?days:[days[day]]
  chosen.forEach(d=>{
  const pts=d.stops.map(s=>s.geo)
@@ -2435,11 +2683,22 @@ function openGuide(){
   title[3].nextElementSibling.innerHTML='第 1 天晚到优先拍闸内。第 2 天在涩谷补拍白天的街景。第 3 天留下晚上的灯墙，白天可顺访 <a href="https://www.azalea.co.jp/shops/4018">Azalea 巡礼盖章处 ↗</a>。'
   title[4].nextElementSibling.remove();title[4].remove()
  }
+ if(haneda){
+  const t=[...g.querySelectorAll('h3')]
+  t[0].nextElementSibling.textContent='上海直飞羽田机场。乘京急线至品川，换 JR 东海道线普通车到东京站。拍完丸之内去川崎。'+(shortPlan?'次日去涩谷，第 3 天步行拍川崎。':'之后以 JR 川崎站为基地，继续东京、川崎和横滨的行程。')+'返程从京急川崎坐车去羽田机场。'
+  t[1].textContent='先拍 18・19 番线，后出丸之内南口'
+  let p=t[1].nextElementSibling
+  p.textContent='先在东海道新干线南换乘口旁结清到东京站的车费，购买 160 日元的纸质入场券。只在站台拍摄，拍完按在来线方向过换乘闸，取回纸票，两小时内从丸之内南口出站。'
+  p.nextElementSibling.textContent=ticketJP
+  let link=p.nextElementSibling.nextElementSibling.querySelector('a[href*="smart-ex"]')
+  if(link){link.href='https://railway.jr-central.co.jp/ticket-rule/rule45.html';link.textContent='入场券说明'}
+  t[2].nextElementSibling.textContent='日本时间 16:00 到站时，16:15 在站台开拍。可按实际抵达时间调整。末日若从羽田返沪，请在计划起飞前预留机场交通、行李提取、值机与安检时间。'
+ }
  const holder=document.createElement('div');holder.append(g);panel('行前指南',holder.innerHTML)
  $('openRail').onclick=airportShow
 }
 function about(){
- panel('地图、资料与署名',$('about').innerHTML)
+ panel('地图、资料与署名',haneda?$('about').innerHTML.replace('第 1 天从列车内开始。','第 1 天从东京站 18・19 番线开始。'):$('about').innerHTML)
  if(shortPlan)q('#contents .prose h3').insertAdjacentHTML('afterend','<p>当前三日版从下述八日版中选出 '+stops.length+' 个停靠时段、'+frameCount()+' 帧。打卡、收藏与完整版共用。</p>')
  let refs=new Map()
  for(let p of Object.values(shots))refs.set(p.url.split('#')[0],p.author)
@@ -2516,7 +2775,7 @@ sections.push([['地下街',1],['西口',5],['北口',8],['银座街',10],['小�
 function areas(){
  const el=$('areas')
  el.hidden=false
- el.innerHTML='<option value="">放大分区</option>'+(shortPlan?[[['东京站',3],['丸之内',7]],[['樱花坂',1],['八公广场',2],['中心街',3],['道玄坂',7],['西班牙坂',8]],[['东口',1],['西口',5],['MUZA',7],['银座街',12],['电影街',15],['灯墙',19]]][day]:sections[day]).map(([title,n])=>'<option value="'+n+'">'+title+'</option>').join('')
+ el.innerHTML='<option value="">放大分区</option>'+(shortPlan?[[['东京站',3],['丸之内',7]],[['樱花坂',1],['八公广场',2],['中心街',3],['道玄坂',7],['西班牙坂',8]],[['东口',1],['西口',5],['MUZA',7],['银座街',12],['电影街',15],['灯墙',19]]][day]:sections[day]).map(([title,n])=>'<option value="'+(day===0&&haneda?n-1:n)+'">'+title+'</option>').join('')
 }
 $('areas').onchange=e=>{
  let n=+e.target.value
@@ -2538,6 +2797,7 @@ initStreet()
 
 
 $('stationWalk').onclick=()=>{
+ if(haneda)return directStationWalk()
  let names=['新干线车内','新幹線 18 番線','南のりかえ口','南通路 · 丸の内南口方面','5・6 番線 → 丸の内南口','丸の内南口ドーム','丸の内駅前広場','丸の内北口']
  let guide=['下车前拍靠窗座位和过道。','如果停靠别的站台，先按现场指引确认能否去 18 番线。','选择在来线换乘方向，在南换乘口过闸。中央口只作镜头参考。','不用上站台。沿南通路往西，找 9・10 和 7・8 两组楼梯。','经过甜品店和 6 番线，回身补拍走廊。最后从丸之内南口出闸。','出闸后抬头拍穹顶，广角收进拱门和地砖。','沿站房外侧向北，广场中间回身拍站舍。','在闸外找横须贺线箭头，完成最后一张。']
  let region=['车上','2F　新干线站台','1F　南换乘口 → JR 在来线闸内','','','1F　南口闸外','站外　沿广场往北','']
@@ -2566,9 +2826,9 @@ function airportShow(){
  $('transfer').scrollIntoView({block:'start'})
 }
 function connectDay(){
- const v=$('kTokyoTime').value
- if(!v){$('kTokyoTime').focus();$('kTokyoTime').reportValidity();return}
- arrival=v.slice(0,5);save()
+ const field=$(haneda?'hTokyoTime':'kTokyoTime'),v=field.value
+ if(!v){field.focus();field.reportValidity();return}
+ arrival=v.slice(0,5);byAir[haneda?'hnd':'kix']=arrival;save()
  $('transfer').open=false
  $('outline').open=false
  openDay(0)
@@ -2580,7 +2840,7 @@ $('kTokyoTime').required=true
 $('kClose').onclick=()=>{$('transfer').open=false;$('transfer').scrollIntoView({block:'start'})}
 $('kLanding').value=prefs.kLanding||'10:00'
 $('kTerminal').value=prefs.kTerminal==='2'?'2':'1'
-$('kTokyoTime').value=arrival
+$('kTokyoTime').value=byAir.kix
 for(const key of ['kLanding','kTerminal']){
  $(key).oninput=updateAirport
  $(key).onchange=()=>{updateAirport();save()}
@@ -2604,7 +2864,7 @@ document.addEventListener('click',async ev=>{
  if(!el)return
  const url=new URL(location.href)
  if(!/^https?:$/.test(url.protocol)){el.textContent='请在网站上复制链接';return}
- url.search=shortPlan?'?plan=3':'';url.hash='shot-'+el.dataset.share
+ url.search=tripQuery();url.hash='shot-'+el.dataset.share
  try{
    await navigator.clipboard.writeText(url.href)
    el.textContent='链接已复制 ✓'
