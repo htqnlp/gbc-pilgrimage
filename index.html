@@ -1295,11 +1295,21 @@ body:not(.firstDay) #kGo{display:none}
 }
 @media(max-width:349px){.ports button span{display:none}.ports button{padding:8px 10px}}
 @media print{#airportChoice{display:none!important}}
-.photoFail{background:linear-gradient(115deg,#452936,#662839);cursor:pointer}.photo:has(.photoFail):after{content:"图片加载失败，点此重试";color:white;position:absolute;inset:40% 0 auto 0;pointer-events:none;font-size:12px}.photo img[data-picture]{background:#272b3a}.thumbs img[data-picture],.result img[data-picture]{background:#e7e7ed}#copySpot{color:var(--red);font-weight:700;min-height:30px;font-size:13px}.viewSource{gap:6px 12px;flex-wrap:wrap}</style></head>
+.photoFail{background:linear-gradient(115deg,#452936,#662839);cursor:pointer}.photo:has(.photoFail):after{content:"图片加载失败，点此重试";color:white;position:absolute;inset:40% 0 auto 0;pointer-events:none;font-size:12px}.photo img[data-picture]{background:#272b3a}.thumbs img[data-picture],.result img[data-picture]{background:#e7e7ed}#copySpot{color:var(--red);font-weight:700;min-height:30px;font-size:13px}.viewSource{gap:6px 12px;flex-wrap:wrap}/* Kawasaki walk */
+#walk3d{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:37px;padding:0 15px;font-weight:750;line-height:1.2;border-radius:11px;color:#fff;background:#232436;white-space:nowrap;transition:background .17s}
+#walk3d:hover,#walk3d:focus-visible{background:#cb2450}#walk3d:focus-visible{outline:3px solid #ff96b1;outline-offset:2px}
+@media(max-width:740px){#walk3d{padding:0 11px;min-height:35px;gap:5px}.mast .actions{gap:11px}}
+@media(max-width:650px){#walk3d .district{display:none}#walk3d{padding:0 9px;min-height:33px;border-radius:9px}#walk3d svg{width:16px;height:16px}}
+@media(max-width:495px){.actions button:not(#completed) i{display:none}.mast .actions{gap:10px}}
+@media(max-width:421px){#completed i{display:none}.mast .actions{gap:8px}#walk3d{gap:4px;padding:0 8px}}
+@media(max-width:383px){#walk3d svg{display:none}.mast .actions{gap:7px}.mast #completed{padding:5px 6px}}
+@media(max-width:352px){.mast .brand svg{display:none}.mast .brand{font-size:14px}.mast .actions{gap:6px}#walk3d{padding:0 6px}}
+@media(max-width:311px){.mast .brand{font-size:12px}.mast .actions{font-size:11px}.mast{height:auto;min-height:54px;flex-wrap:wrap;row-gap:4px;padding:6px 0}}
+/* /Kawasaki walk */</style></head>
 <body>
 <header class="mast wrap" id="top">
 <a class="brand" href="#top" aria-label="巡礼手帖首页"><svg viewBox="0 0 45 34" width="42" height="34" fill="none" stroke-linejoin="round"><rect x="1" y="1" width="43" height="32" rx="9" fill="#e3395e"/><path d="M5 18H12L16 11L20 25L26 6L30 21L34 15L36 18H40" stroke="#fff" stroke-width="2.8"/></svg><span>巡礼手帖</span><b>GBC</b></a>
-<div class="actions"><button id="finder"><i data-i="search"></i>找镜头</button><button id="prep"><i data-i="book"></i>行前指南</button><button id="completed" aria-label="查看打卡进度"><i data-i="tick"></i><span id="total">0 / 96</span></button></div>
+<div class="actions"><!-- Kawasaki walk entry --><a id="walk3d" href="./kawasaki-3d/" aria-label="进入川崎站 3D 漫游"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 1.8 21 7v10l-9 5.2L3 17V7Z"/><path d="M3 7l9 5.1L21 7m-9 5.1v10.1"/><path d="M12 4.3 16.6 7 12 9.6 7.4 7Z" fill="#ff7596" stroke="none"/></svg><span><span class="district">川崎 </span>3D 漫游</span></a><!-- /Kawasaki walk entry --><button id="finder"><i data-i="search"></i>找镜头</button><button id="prep"><i data-i="book"></i>行前指南</button><button id="completed" aria-label="查看打卡进度"><i data-i="tick"></i><span id="total">0 / 96</span></button></div>
 </header>
 <main class="wrap">
 <section id="hero" class="hero">
@@ -2351,7 +2361,7 @@ function setLayer(name,notice=''){
   layer.on('tileload',()=>{success++})
   layer.on('tileerror',e=>{misses++;e.tile.style.visibility='hidden'})
   layer.on('load',()=>{
-   if(used()&&misses&&!success){setLayer('paper',air?'航拍暂不可用 · 已切换简图':'街道暂不可用 · 已切换简图');if(!air)choice='auto'}
+   if(used()&&misses&&!success)queueMicrotask(()=>{if(used()&&misses&&!success){setLayer('paper',air?'航拍暂不可用 · 已切换简图':'街道暂不可用 · 已切换简图');if(!air)choice='auto'}})
    else if(used()&&success)tellLayer(misses?'部分区域使用简图':'')
   })
   function used(){return rid===requested&&layer===raster&&!usingGL}
